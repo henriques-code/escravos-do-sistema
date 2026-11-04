@@ -212,3 +212,10 @@ Ver a tabela da secção B. As dependências principais são: `remotion-*` → N
 ### Skills próprias criadas (`.claude/skills/` do projeto)
 `portuguese-family-bible`, `ptpt-comedy-writer`, `episode-director`, `animation-continuity`, `social-publisher`.
 Estado: 🟡 ficheiros criados com frontmatter válido; a descoberta pelo Claude Code só se confirma numa sessão nova aberta nesta pasta. Ainda não foram usadas num episódio.
+
+### Rhubarb e limpeza (04/11/2026)
+- Removidas as 13 skills `remotion-*` soltas (ficam no plugin `remotion@remotion`); `skills-lock.json` corrigido (cópia em `skills-lock.json.bak-2026-11-04`).
+- Clone `ai-film-skills` enviado para a Reciclagem (cópias em `~/.claude/skills` idênticas).
+- ✅ Rhubarb Lip Sync v1.14.0 (MIT; os dados de lip sync gerados pertencem ao João) em `C:\Users\Joaop\CasaCriativa-Vozes\rhubarb`. Testado: reconhecedor fonético em 0,8 s para 8 s de áudio.
+- ✅ `tools/voices.py` passa a usar o Rhubarb por omissão (`--lipsync volume` repõe o método antigo) e tem `--so-lipsync` para recalcular só o lip sync sem regenerar o áudio. Ep01 recalculado; render de teste `out/ep01-rhubarb-preview.mp4` (1080×1920, 30 fps, 38,6 s) e comparação `out/ep01-comparacao-lipsync.mp4`.
+- Limitação: as personagens só têm 3 bocas; mais formas desenhadas aproveitariam melhor o Rhubarb (A–H).

@@ -14,7 +14,10 @@ Nunca mexer em `"approved"` (ver CLAUDE.md: só o João aprova, episódio a epis
 3. **Áudio**: um ficheiro por cena em `public/audio/epNN/NN-speaker.wav`, gerado com a voz de `content/vozes.json`.
    Gerar voz paga (ElevenLabs) **só com autorização do João** para essa sessão; sem autorização usar as vozes provisórias Piper (`tools/voices.py`).
 4. **Tempos**: medir a duração real de cada WAV (`ffprobe`) e encadear `start`/`end` sem buracos. Total 30–40 s.
-5. **Lip sync**: preencher `lipsync` por cena (atualmente gerado por `tools/voices.py`, 0/1/2 por frame).
+5. **Lip sync**: preencher `lipsync` por cena (0/1/2 por frame) com o Rhubarb (fonético):
+   - áudio gerado pelo Piper: `python tools/voices.py <id>` (gera áudio, tempos e lip sync);
+   - áudio de outro motor (ElevenLabs) já em `public/audio/`: `python tools/voices.py <id> --so-lipsync` (não toca no áudio nem nos tempos).
+   Rhubarb em `C:\Users\Joaop\CasaCriativa-Vozes\rhubarb\rhubarb.exe` (v1.14.0, MIT).
 6. **Item da fila** em `content/queue.json` com o esquema de `src/remotion/scenes.ts` (title, description, tags, platforms, props.scenes…) e `"approved": false`.
 7. **Render de teste**: `npm run publish:dry` (só cria o MP4 em `out/`). Validar com `ffprobe`: 1080×1920, 30 fps, duração.
 8. **Folha de realização** no fim do `.md` do episódio: plano por cena (plano médio / grande plano / reação), entrada e saída das personagens, efeitos sonoros, cartão de título.

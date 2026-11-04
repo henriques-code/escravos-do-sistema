@@ -1,25 +1,40 @@
 """Gera as vozes provisórias de um episódio e acerta os tempos e o lip sync no content/queue.json.
 
-Uso:  python tools/voices.py [id-do-episódio]
+Uso:
+  python tools/voices.py [id-do-episódio] [--lipsync rhubarb|volume]
+      Gera as vozes Piper (substitui os WAV em public/audio), os tempos e o lip sync.
+  python tools/voices.py [id-do-episódio] --so-lipsync [--lipsync rhubarb|volume]
+      NÃO mexe no áudio nem nos tempos: só recalcula o lip sync a partir dos WAV que já existem
+      (usar quando o áudio veio de outro motor, ex. ElevenLabs).
 
 - Falas: Piper (voz local pt_PT-tugão), com tom e ritmo por personagem (content/vozes.json).
 - Birra: latidos sintetizados. Ação "canOpen": som de lata a abrir ("Tshhh") antes da fala.
 - Tempos: cada cena dura o seu áudio + uma pausa; a seguinte começa logo a seguir.
-- Lip sync: volume do áudio frame a frame -> "0" fechada, "1" meio aberta, "2" aberta.
+- Lip sync -> "0" fechada, "1" meio aberta, "2" aberta, um carácter por frame (30 fps):
+    volume  = volume do áudio frame a frame (método antigo);
+    rhubarb = Rhubarb Lip Sync, reconhecedor fonético (fecha nas consoantes p/b/m e nas pausas).
+  O Birra usa sempre o volume (latidos não são fala).
 
-PROTÓTIPO: estas vozes servem para testar ritmo e sincronismo, não para publicar.
+PROTÓTIPO: as vozes Piper servem para testar ritmo e sincronismo, não para publicar.
 """
 
-import io
+import argparse
 import json
 import subprocess
 import sys
 import wave
 from pathlib import Path
 
+import tempfile
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+RHUBARB = Path(r"C:\Users\Joaop\CasaCriativa-Vozes\rhubarb\rhubarb.exe")
+# Formas do Rhubarb -> 3 bocas das personagens.
+# X repouso, A lábios fechados (p/b/m) -> fechada; B dentes, F "u/o" arredondado, G f/v -> meio aberta;
+# C, D vogais abertas, E "ó", H "l" -> aberta.
+RHUBARB_TO_MOUTH = {"X": "0", "A": "0", "B": "1", "F": "1", "G": "1", "C": "2", "D": "2", "E": "2", "H": "2"}
 PIPER_DIR = Path(r"C:\Users\Joaop\CasaCriativa-Vozes\piper")
 PIPER_PY = PIPER_DIR / "venv" / "Scripts" / "python.exe"
 PIPER_MODEL = PIPER_DIR / "vozes" / "pt_PT-tugao-medium.onnx"
@@ -110,12 +125,73 @@ def lipsync(audio: np.ndarray) -> str:
     return "".join(map(str, codes))
 
 
+def rhubarb_lipsync(audio: np.ndarray) -> str:
+    """Lip sync com o Rhubarb (reconhecedor fonético, serve para português)."""
+    if not RHUBARB.exists():
+        sys.exit(f"Rhubarb não encontrado em {RHUBARB}")
+    frames = int(np.ceil(len(audio) / (SR // FPS)))
+    with tempfile.TemporaryDirectory() as tmp:
+        wav, tsv = Path(tmp) / "fala.wav", Path(tmp) / "fala.tsv"
+        write_wav(wav, audio)
+        subprocess.run([str(RHUBARB), "-r", "phonetic", "-f", "tsv", "-q", "-o", str(tsv), str(wav)], check=True)
+        cues = []
+        for line in tsv.read_text(encoding="utf-8").splitlines():
+            time, shape = line.split("\t")[:2]
+            cues.append((float(time), RHUBARB_TO_MOUTH.get(shape.strip(), "0")))
+    codes, k = [], 0
+    for f in range(frames):
+        t = f / FPS
+        while k + 1 < len(cues) and cues[k + 1][0] <= t:
+            k += 1
+        codes.append(cues[k][1] if cues else "0")
+    return "".join(codes)
+
+
+def read_wav(path: Path) -> np.ndarray:
+    """Lê um WAV PCM 16 bits e devolve mono a SR (reamostrado se preciso)."""
+    with wave.open(str(path), "rb") as w:
+        rate, channels, width = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        raw = w.readframes(w.getnframes())
+    if width != 2:
+        sys.exit(f"{path}: só sei ler WAV de 16 bits (tem {width * 8} bits)")
+    audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    audio = audio.reshape(-1, channels).mean(axis=1)
+    if rate != SR:
+        n = int(len(audio) * SR / rate)
+        audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
+    return audio
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("episodio", nargs="?", help="id do episódio em content/queue.json")
+    parser.add_argument("--lipsync", choices=["rhubarb", "volume"], default="rhubarb")
+    parser.add_argument("--so-lipsync", action="store_true", help="não gera áudio nem mexe nos tempos")
+    args = parser.parse_args()
+    speech_lipsync = rhubarb_lipsync if args.lipsync == "rhubarb" else lipsync
+
     queue_path = ROOT / "content" / "queue.json"
     queue = json.loads(queue_path.read_text(encoding="utf-8"))
     voices = json.loads((ROOT / "content" / "vozes.json").read_text(encoding="utf-8"))
-    episode_id = sys.argv[1] if len(sys.argv) > 1 else queue[0]["id"]
+    episode_id = args.episodio or queue[0]["id"]
     item = next(q for q in queue if q["id"] == episode_id)
+
+    if args.so_lipsync:
+        for scene in item["props"]["scenes"]:
+            if scene["speaker"] == "none" or "audio" not in scene:
+                continue
+            audio = read_wav(ROOT / "public" / scene["audio"])
+            if scene.get("action") == "bark2":
+                mouth = lipsync(audio)
+            elif scene.get("action") == "canOpen":
+                skip = len(tshhh())  # o WAV começa com o som da lata: boca fechada até à fala
+                mouth = "0" * round(skip / SR * FPS) + speech_lipsync(audio[skip:])
+            else:
+                mouth = speech_lipsync(audio)
+            scene["lipsync"] = mouth
+            print(f"{scene['id']}: lip sync {args.lipsync}, {len(mouth)} frames")
+        queue_path.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return
 
     t = 0.0
     for scene in item["props"]["scenes"]:
@@ -126,7 +202,7 @@ def main() -> None:
             mouth = lipsync(audio)
         else:
             audio = speak(scene["text"], voices[scene["speaker"]]["piper"])
-            mouth = lipsync(audio)
+            mouth = speech_lipsync(audio)
             if scene.get("action") == "canOpen":
                 sfx = tshhh()
                 # A boca fica fechada durante o som da lata; só mexe na fala.
