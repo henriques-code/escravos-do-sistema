@@ -1,0 +1,37 @@
+{
+  "name": "video-autopublisher",
+  "version": "1.0.0",
+  "description": "Gerar vídeos com Remotion e publicar no TikTok, YouTube Shorts e Instagram Reels",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "tsx src/render.ts",
+    "publish:queue": "tsx src/publish.ts",
+    "publish:dry": "tsx src/publish.ts --dry-run",
+    "schedule": "tsx src/scheduler.ts",
+    "typecheck": "tsc"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@remotion/bundler": "^4.0.540",
+    "@remotion/cli": "^4.0.540",
+    "@remotion/renderer": "^4.0.540",
+    "axios": "^1.21.0",
+    "dotenv": "^18.0.9",
+    "googleapis": "^189.0.0",
+    "node-cron": "^4.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.540",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/node-cron": "^3.0.11",
+    "@types/react": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

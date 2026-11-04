@@ -1,0 +1,88 @@
+[
+  {
+    "id": "ep01-a-manifestacao-do-ginja",
+    "approved": false,
+    "title": "A Manifestação do Ginja | Escravos do Sistema",
+    "description": "O Ginja tem uma desculpa infalível para não ir trabalhar. A Tia Zé não vai na conversa.",
+    "tags": [
+      "escravosdosistema",
+      "casacriativa",
+      "humor",
+      "portugal"
+    ],
+    "platforms": [
+      "youtube"
+    ],
+    "props": {
+      "title": "Escravos do Sistema",
+      "subtitle": "A Manifestação do Ginja",
+      "backgroundColor": "#0b1d3a",
+      "accentColor": "#00c2ff",
+      "background": "kitchen",
+      "scenes": [
+        {
+          "id": "01-ze",
+          "start": 0.0,
+          "end": 8.23,
+          "speaker": "ze",
+          "direction": "Voz grave, rabugento",
+          "text": "Ó Ginja! Já são onze da manhã e tu ainda estás colado a essa cadeira a beber a Bock Mor? Vai trabalhar, malandro!",
+          "audio": "audio/ep01/01-ze.wav",
+          "lipsync": "022112222222222222222110000000000000012222211111111222222222222222211112222222222111222222211222100122111222222222222110221111222221100001222222221111111112222221122222222211221111222110000000000012211222222222111112222222222211111100000"
+        },
+        {
+          "id": "02-ginja",
+          "start": 8.23,
+          "end": 18.27,
+          "speaker": "ginja",
+          "direction": "Ginga descontraída",
+          "text": "Yá, tudo bem, tio Zé... Calma, pá. Hoje não dá para ir trabalhar, yá? Há uma manifestação nacional... muito importante para o país, yá?",
+          "audio": "audio/ep01/02-ginja.wav",
+          "lipsync": "011100022111222210000012222222211122222100210222221002222222221000002222111222222222210022222222222222221122100222221112222222222211000000000022100222211122222222222102221002221001110012222222200122012222222222222111122222222221122111111222200002221122100122211100000000000210001222211122110"
+        },
+        {
+          "id": "03-tia",
+          "start": 18.27,
+          "end": 26.94,
+          "speaker": "tia",
+          "direction": "Voz muito alta, sabichona",
+          "text": "Manifestação o teu avô! Tu queres é palhaçada e cerveja de borla! Vai mas é ver se eu estou na esquina, calaceiro!",
+          "audio": "audio/ep01/03-tia.wav",
+          "lipsync": "0222201221122110222222222221111122222222211222222111222211000000111112221111122211112222210022222222111122222112221112222222211122211111111111112222221112222221100000022222222221122211122222222110222222221022211221122221100222222110000000122211122221"
+        },
+        {
+          "id": "04-ginja",
+          "start": 26.94,
+          "end": 32.0,
+          "speaker": "ginja",
+          "direction": "Arrastado, preguiçoso",
+          "text": "Yá... já, já vou... mas primeiro temos de lutar pelos nossos direitos, yá tudo bem?",
+          "audio": "audio/ep01/04-ginja.wav",
+          "lipsync": "0122112222221002222222111100222112222222000122222100222221122210222110022111222110012222221100000000000001111112222111221002211112222211000000"
+        },
+        {
+          "id": "05-birra",
+          "start": 32.0,
+          "end": 33.39,
+          "speaker": "birra",
+          "direction": "Ladra duas vezes a dar razão à Tia Zé e abana-se todo",
+          "text": "ÃO! ÃO!",
+          "action": "bark2",
+          "audio": "audio/ep01/05-birra.wav",
+          "lipsync": "00022211100000022211100000000000"
+        },
+        {
+          "id": "06-ginja",
+          "start": 33.39,
+          "end": 38.54,
+          "speaker": "ginja",
+          "direction": "Abre mais uma Bock Mor (Tshhh!) e responde, arrastado",
+          "text": "Yá... amanhã sem falta, yá?",
+          "action": "canOpen",
+          "audio": "audio/ep01/06-ginja.wav",
+          "lipsync": "000000000000000000000000000000011122222221102222222112211122111122222100111000000022210001222221001222110000"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "_nota": "Voz de cada speaker. Os ficheiros de cada cena vão para public/<audio>. 'piper' = parâmetros das vozes provisórias geradas por tools/voices.py (pitch < 1 mais grave, > 1 mais agudo; length > 1 mais lento).",
+  "ze": {
+    "label": "ZÉ",
+    "motor": "ElevenLabs",
+    "voz": "Açougueirão (take 1)",
+    "estado": "provisória",
+    "direcao": "Grave, rouca, rabugenta, voz de bairro",
+    "piper": { "pitch": 0.84, "length": 0.98, "noise_w": 0.8, "volume": 1.0 }
+  },
+  "tia": {
+    "label": "TIA ZÉ",
+    "motor": "ElevenLabs",
+    "voz": "Lucinda",
+    "estado": "por aprovar (sotaque brasileiro)",
+    "direcao": "Muito alta, sabichona, sem papas na língua",
+    "piper": { "pitch": 1.32, "length": 0.92, "noise_w": 0.9, "volume": 1.15 }
+  },
+  "ginja": {
+    "label": "GINJA",
+    "motor": "por escolher",
+    "voz": "por escolher",
+    "estado": "por escolher",
+    "direcao": "Jovem, arrastado, preguiçoso, muito 'yá'",
+    "piper": { "pitch": 1.08, "length": 1.22, "noise_w": 1.0, "volume": 0.95 }
+  },
+  "birra": {
+    "label": "BIRRA",
+    "motor": "efeito sonoro",
+    "voz": "latidos de buldogue",
+    "estado": "provisório (latido sintetizado em tools/voices.py)",
+    "direcao": "Dois latidos curtos, contentes"
+  }
+}
