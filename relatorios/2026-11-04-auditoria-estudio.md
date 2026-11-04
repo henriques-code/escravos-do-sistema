@@ -197,3 +197,18 @@ Média ponderada ≈ **54–55%**. Já se consegue **produzir** um episódio loc
 ## Índice central de skills (resumo)
 
 Ver a tabela da secção B. As dependências principais são: `remotion-*` → Node e o projeto; `ffmpeg-skill` → FFmpeg e faster-whisper; `character-consistency` ↔ `animation-continuity` (por criar); `hook-anatomy` → `ptpt-comedy-writer` (por criar); `platform-fluency` → `social-publisher` (por criar).
+
+---
+
+## Decisões do João (04/11/2026) e ações feitas
+
+| Decisão | Ação |
+|---|---|
+| Manter a série "Escravos do Sistema" | Projeto continua em `video-autopublisher`; não se cria `Canal-Familia` |
+| Não trocar as vozes brasileiras | Vozes atuais mantidas; guiões continuam em PT-PT |
+| Agendador: o melhor gratuito | **Buffer (grátis)**: 3 canais e 10 posts em fila por canal, sem limite mensal. O Metricool grátis limita a 20 posts/mês no total. Falta autenticar o Buffer com `/mcp` (só o João). O Metricool fica ligado, mas sem uso |
+| Repositório privado próprio | ✅ criado `henriques-code/escravos-do-sistema` (PRIVATE); `.env`, `out/` e `node_modules/` confirmados fora do commit |
+
+### Skills próprias criadas (`.claude/skills/` do projeto)
+`portuguese-family-bible`, `ptpt-comedy-writer`, `episode-director`, `animation-continuity`, `social-publisher`.
+Estado: 🟡 ficheiros criados com frontmatter válido; a descoberta pelo Claude Code só se confirma numa sessão nova aberta nesta pasta. Ainda não foram usadas num episódio.
