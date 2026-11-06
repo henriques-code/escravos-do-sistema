@@ -12,9 +12,12 @@ import { z } from "zod";
 import { CanOpen } from "./CanOpen";
 import { Captions } from "./Captions";
 import { Birra, Ginja, TiaZe, ZeManel } from "./characters";
-import { lipsyncMouth, sceneAt, sceneSchema, speakerSchema, speechEnergy, type Scene } from "./scenes";
-import { KitchenBackground, KitchenChair, KitchenTable } from "./scenery/Kitchen";
-import { camera, landingShake, pacing, rageJump, reaction } from "./staging";
+import { cutawayAt, lipsyncMouth, sceneAt, speechStart, sceneSchema, speakerSchema, speechEnergy, type Scene, type Speaker } from "./scenes";
+import { AcampadaShot } from "./scenery/Acampada";
+import { AcampadaEpisode } from "./scenery/AcampadaEpisode";
+import { EndCard, PhoneInsert } from "./scenery/Inserts";
+import { KitchenBackground, KitchenTable } from "./scenery/Kitchen";
+import { blocking, camera, gesture, landingShake, pacing, rageJump, reaction } from "./staging";
 
 export const shortVideoSchema = z.object({
   title: z.string(),
@@ -25,7 +28,9 @@ export const shortVideoSchema = z.object({
   speaker: speakerSchema.optional(),
   /** Guião: cada cena diz quem fala, quando, o texto da legenda e o ficheiro de voz. */
   scenes: z.array(sceneSchema).optional(),
-  background: z.enum(["plain", "kitchen"]).optional(),
+  background: z.enum(["plain", "kitchen", "acampada"]).optional(),
+  /** Música de fundo (já vem com o volume baixado nas falas, feita por tools/musica.py). */
+  music: z.string().optional(),
 });
 
 export type ShortVideoProps = z.infer<typeof shortVideoSchema>;
@@ -41,12 +46,15 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
   speaker = "none",
   scenes,
   background = "plain",
+  music,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const seconds = frame / fps;
 
   const scene = sceneAt(scenes, seconds);
+  // Corte para outro sítio (ex.: a acampada do Rossio): substitui a cozinha durante esse bocado.
+  const cut = cutawayAt(scene, seconds);
   const current = scenes ? (scene?.speaker ?? "none") : speaker;
   const barking = scene?.action === "bark2";
   const frameInScene = scene ? frame - Math.round(scene.start * fps) : 0;
@@ -77,16 +85,50 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
 
   const kitchen = background === "kitchen";
   const zeJump = rageJump(scenes, "ze", frame, fps);
-  const tiaWalk = pacing(scenes, "tia", seconds, 330);
+  // Posições: com `moves` no guião, cada um anda para onde o guião diz; sem `moves`, a Tia Zé
+  // anda de um lado para o outro enquanto fala (comportamento antigo).
+  const hasMoves = (who: Speaker) => Boolean(scenes?.some((s) => s.moves?.some((m) => m.who === who)));
+  const tiaWalk = hasMoves("tia") ? blocking(scenes, "tia", seconds) : pacing(scenes, "tia", seconds, 330);
+  const zePos = blocking(scenes, "ze", seconds);
+  const ginjaPos = blocking(scenes, "ginja", seconds);
+  const zeG = gesture(scenes, "ze", seconds);
+  const tiaG = gesture(scenes, "tia", seconds);
+  const ginjaG = gesture(scenes, "ginja", seconds);
   const zeReact = reaction(scenes, "ze", frame, fps, 0.7);
   const tiaReact = reaction(scenes, "tia", frame, fps, 0.6);
   const ginjaReact = reaction(scenes, "ginja", frame, fps, 1.2);
-  const cam = kitchen ? camera(scenes, frame, fps, { tia: tiaWalk.x }) : { ox: 540, oy: 960, scale: 1 };
-  const shake = kitchen ? landingShake(scenes, "ze", frame, fps) : 0;
+  const cam = kitchen
+    ? camera(scenes, frame, fps, { tia: tiaWalk.x, ze: zePos.x, ginja: ginjaPos.x })
+    : { ox: 540, oy: 960, scale: 1 };
+  const shake = kitchen ? landingShake(scenes, "ze", frame, fps) + zeG.shake + tiaG.shake + ginjaG.shake : 0;
+  // O Birra só entra se o guião tiver alguma cena dele.
+  const withBirra = !scenes || scenes.some((s) => s.speaker === "birra");
 
   return (
     <AbsoluteFill style={{ backgroundColor, opacity: fadeOut, fontFamily: "Inter, Arial, sans-serif" }}>
+      {cut?.place === "acampada" && (
+        <AcampadaShot
+          frame={frame - Math.round(cut.start * fps)}
+          talking={current === "ginja"}
+          mouth={mouthOf("ginja")}
+          energy={energyOf("ginja")}
+        />
+      )}
+
+      {cut?.place === "telemovel" && scene && (
+        <PhoneInsert
+          frame={frame - Math.round(cut.start * fps)}
+          fps={fps}
+          messages={cut.messages}
+          typeUntil={Math.max(0.5, scene.end - cut.start - 0.6 - (speechStart(scene) - scene.start))}
+        />
+      )}
+      {cut?.place === "cartao" && <EndCard frame={frame - Math.round(cut.start * fps)} text={cut.text ?? ""} />}
+
+      {!cut && background === "acampada" && scenes && <AcampadaEpisode scenes={scenes} frame={frame} fps={fps} />}
+
       {/* Câmara: tudo o que é cenário e personagens mexe junto; legendas e título ficam fixos. */}
+      {!cut && background !== "acampada" && (
       <div
         style={{
           position: "absolute",
@@ -112,23 +154,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
 
       {kitchen ? (
         <>
-          {/* Zé Manel de pé atrás da mesa: salto de raiva quando começa a gritar */}
-          <ZeManel
-            height={700}
-            talking={current === "ze"}
-            mouth={mouthOf("ze")}
-            energy={energyOf("ze")}
-            style={{
-              position: "absolute",
-              left: -40,
-              bottom: 560,
-              transform: `translateY(${zeJump.y + zeReact.y}px) rotate(${zeReact.tilt}deg) scale(${zeJump.sx}, ${zeJump.sy})`,
-              transformOrigin: "50% 100%",
-            }}
-          />
-
-          {/* Ginja sentado à mesa, recostado na cadeira (a toalha esconde as pernas) */}
-          <KitchenChair x={600} width={440} />
+          {/* Ginja sentado à mesa da janela, recostado na cadeira (a toalha esconde as pernas) */}
           <Ginja
             height={700}
             talking={current === "ginja"}
@@ -137,15 +163,32 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
             frameOffset={41}
             style={{
               position: "absolute",
-              left: 600,
-              bottom: 479,
-              transform: `translateY(${ginjaReact.y}px) rotate(${-3 + ginjaReact.tilt}deg)`,
+              left: 640,
+              bottom: 476,
+              transform: `translate(${ginjaPos.x + ginjaG.x}px, ${ginjaReact.y + ginjaPos.y + ginjaG.y}px) rotate(${-3 + ginjaReact.tilt + ginjaG.tilt}deg) scale(${ginjaG.sx}, ${ginjaG.sy})`,
               transformOrigin: "50% 100%",
             }}
           />
-          <KitchenTable cloth />
+          <KitchenTable />
 
-          {/* Tia Zé à frente da mesa: anda de um lado para o outro quando fala */}
+          {/* Zé Manel de pé no chão, à frente do frigorífico: salto de raiva quando começa a gritar */}
+          <ZeManel
+            height={640}
+            talking={current === "ze"}
+            mouth={mouthOf("ze")}
+            energy={energyOf("ze")}
+            armBoost={zeG.arm}
+            style={{
+              position: "absolute",
+              left: 230,
+              bottom: 230,
+              transform: `translate(${zePos.x + zeG.x}px, ${zeJump.y + zeReact.y + zePos.y + zeG.y}px) perspective(1100px) rotateY(${zePos.turn}deg) rotate(${zeReact.tilt + zePos.tilt + zeG.tilt}deg) scale(${zeJump.sx * zeG.sx}, ${zeJump.sy * zeG.sy})`,
+              transformOrigin: "50% 100%",
+            }}
+          />
+
+
+          {/* Tia Zé à frente: anda para onde o guião manda (ou de um lado para o outro quando fala) */}
           <TiaZe
             height={780}
             talking={current === "tia"}
@@ -156,21 +199,23 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
               position: "absolute",
               left: 40,
               bottom: 30,
-              transform: `translate(${tiaWalk.x}px, ${tiaWalk.y + tiaReact.y}px) perspective(1100px) rotateY(${tiaWalk.turn}deg) rotate(${tiaWalk.tilt + tiaReact.tilt}deg)`,
+              transform: `translate(${tiaWalk.x + tiaG.x}px, ${tiaWalk.y + tiaReact.y + tiaG.y}px) perspective(1100px) rotateY(${tiaWalk.turn}deg) rotate(${tiaWalk.tilt + tiaReact.tilt + tiaG.tilt}deg) scale(${tiaG.sx}, ${tiaG.sy})`,
               transformOrigin: "50% 100%",
             }}
           />
-          <Birra
-            height={380}
-            talking={current === "birra" && !barking}
-            mouth={mouthOf("birra")}
-            wiggle={barking}
-            frameOffset={57}
-            style={{ position: "absolute", left: 700, bottom: 40 }}
-          />
+          {withBirra && (
+            <Birra
+              height={380}
+              talking={current === "birra" && !barking}
+              mouth={mouthOf("birra")}
+              wiggle={barking}
+              frameOffset={57}
+              style={{ position: "absolute", left: 700, bottom: 40 }}
+            />
+          )}
 
           {scene?.action === "canOpen" && (
-            <CanOpen frameInScene={frameInScene} can={{ x: 1000, y: 995 }} textDx={-170} textDy={-295} />
+            <CanOpen frameInScene={frameInScene} can={{ x: 1040 + ginjaPos.x + ginjaG.x, y: 998 + ginjaPos.y + ginjaG.y }} textDx={-170} textDy={-295} />
           )}
         </>
       ) : (
@@ -211,6 +256,7 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
         </>
       )}
       </div>
+      )}
 
       {smallTitle && frame < titleEnd && (
         <div
@@ -278,6 +324,8 @@ export const ShortVideo: React.FC<ShortVideoProps> = ({
       )}
 
       {scenes && <Captions scenes={scenes} />}
+
+      {music && <Audio src={staticFile(music)} />}
 
       {scenes?.map((s: Scene) =>
         s.audio ? (

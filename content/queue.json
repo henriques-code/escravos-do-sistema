@@ -1,5 +1,687 @@
 [
   {
+    "id": "ep01-acampados-por-uma-casa",
+    "approved": false,
+    "title": "Acampados por uma Casa | Escravos do Sistema",
+    "description": "A família acampa em Lisboa pelo direito à habitação. O Zé trouxe a televisão, montou um T3 num lugar de estacionamento e ainda quer abrir um restaurante na tenda.",
+    "tags": [
+      "escravosdosistema",
+      "casacriativa",
+      "humor",
+      "portugal",
+      "habitacao",
+      "lisboa"
+    ],
+    "platforms": [
+      "youtube"
+    ],
+    "props": {
+      "title": "Escravos do Sistema",
+      "subtitle": "Acampados por uma Casa",
+      "backgroundColor": "#0b1d3a",
+      "accentColor": "#00c2ff",
+      "background": "acampada",
+      "scenes": [
+        {
+          "id": "01-ginja",
+          "start": 0.0,
+          "end": 4.97,
+          "speaker": "ginja",
+          "direction": "Entusiasmado, a chegar carregado",
+          "text": "Ó mãe! É ali a manifestação! Temos de montar a tenda e juntar-nos ao pessoal!",
+          "audio": "audio/ep01-acampados/01-ginja.wav",
+          "shot": "geral",
+          "act": "arrive",
+          "lipsync": "001122222000222222211111112222222111122001111111222211111112211000111000111111002222200222222211111111000222221111000001111222222221100000000000000"
+        },
+        {
+          "id": "02-tia",
+          "start": 4.97,
+          "end": 12.76,
+          "speaker": "tia",
+          "direction": "Peixeira, rápida",
+          "text": "Já sei, já sei! Mas primeiro quero saber onde é que se vai à casa de banho! Eu não vim para aqui fazer as necessidades atrás de um arbusto!",
+          "audio": "audio/ep01-acampados/02-tia.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "headShake",
+              "at": 0.2,
+              "duration": 1.64
+            }
+          ],
+          "lipsync": "001111222211111112222111111112222111111122111111111111000111100111111000222222211000111111221111000001110022220002222211111111122111111111111000111111222000000002211111000111111112211111110022222221122221111111110011111000000000000"
+        },
+        {
+          "id": "03-ze",
+          "start": 12.76,
+          "end": 17.08,
+          "speaker": "ze",
+          "direction": "Convencido, orgulhoso",
+          "text": "Calma, mulher! Trouxe tudo! Tenda, comida, cerveja... até trouxe a televisão!",
+          "audio": "audio/ep01-acampados/03-ze.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "point",
+              "at": 3.09,
+              "duration": 1.23,
+              "dir": 1
+            }
+          ],
+          "lipsync": "2222220002200111111100111111111000222222111111111122112220001100111111222200111111122000002220000002122222211000111111222211110"
+        },
+        {
+          "id": "04-ginja",
+          "start": 17.08,
+          "end": 22.08,
+          "speaker": "ginja",
+          "direction": "Impaciente, sarcástico",
+          "text": "A televisão?! Pai, isto é uma manifestação pela habitação, não é um parque de campismo!",
+          "audio": "audio/ep01-acampados/04-ginja.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "ginja",
+              "type": "leanIn",
+              "at": 0.2,
+              "duration": 2.82,
+              "dir": -1
+            }
+          ],
+          "lipsync": "001120001222222220022222220002222222211001111222222220011111122222211222222111111122221111222200022110022200222222200001111111111111110000000000000"
+        },
+        {
+          "id": "05-ze",
+          "start": 22.08,
+          "end": 26.03,
+          "speaker": "ze",
+          "direction": "Indignado, trapalhão",
+          "text": "E então? Uma pessoa pode estar sem casa, mas não precisa de ficar sem ver o futebol!",
+          "audio": "audio/ep01-acampados/05-ze.wav",
+          "shot": "grande",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "shrug",
+              "at": 0.2
+            }
+          ],
+          "lipsync": "11111111112222002222220011111100022111122221111222222211110001111122000111111110011002211111111111111000000022222110"
+        },
+        {
+          "id": "06-ginja",
+          "start": 26.03,
+          "end": 30.0,
+          "speaker": "ginja",
+          "direction": "Orgulhoso, a mostrar o cartaz",
+          "text": "O meu cartaz diz: Queremos casas para viver, não casas para especular!",
+          "audio": "audio/ep01-acampados/06-ginja.wav",
+          "shot": "medio",
+          "act": "ginjaSign",
+          "lipsync": "001111112200222221111111111111111111000222211110022200011222222211111122222222222112200221111000000222222211000000000"
+        },
+        {
+          "id": "07-ze",
+          "start": 30.0,
+          "end": 34.27,
+          "speaker": "ze",
+          "direction": "Forreta, sério",
+          "text": "Espera lá! Escrever isso tão grande é caro. Não tens orçamento para letras mais pequenas?",
+          "audio": "audio/ep01-acampados/07-ze.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "point",
+              "at": 0.36,
+              "duration": 1.6,
+              "dir": 1
+            }
+          ],
+          "lipsync": "111111111222222220001111112200111111100022111111111002222222222221111110011111111222001002222211001112222001111122222222211110"
+        },
+        {
+          "id": "08-tia",
+          "start": 34.27,
+          "end": 37.93,
+          "speaker": "tia",
+          "direction": "Explosiva",
+          "text": "Ó Zé, cala-te! Tu não sabes sequer o que é especular!",
+          "audio": "audio/ep01-acampados/08-tia.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "stomp",
+              "at": 0.1
+            }
+          ],
+          "lipsync": "00122220001112222211111122222211000011100011111111111122000100022222200022222211110000022220000000000000000"
+        },
+        {
+          "id": "09-ze",
+          "start": 37.93,
+          "end": 42.72,
+          "speaker": "ze",
+          "direction": "Sabichão, a imitar o senhorio",
+          "text": "Sei, sei! É quando o senhorio olha para a casa e pensa: quanto é que ainda consigo sacar a estes desgraçados?",
+          "audio": "audio/ep01-acampados/09-ze.wav",
+          "shot": "grande",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "leanIn",
+              "at": 1.33,
+              "duration": 2.66,
+              "dir": 1
+            }
+          ],
+          "lipsync": "111112222111111222200000001110002211111111111111100222222222111110011111222001111111122222222222221111220002222222111111111122222222111222211"
+        },
+        {
+          "id": "10-ginja",
+          "start": 42.72,
+          "end": 46.69,
+          "speaker": "ginja",
+          "direction": "Espantado, seco",
+          "text": "Pela primeira vez na vida, pai, disseste uma coisa inteligente.",
+          "audio": "audio/ep01-acampados/10-ginja.wav",
+          "shot": "medio",
+          "lipsync": "001111000001122220022222111100011111000222222222111111111111222222220022222111100111111111122111111111110000000000000"
+        },
+        {
+          "id": "11-ze",
+          "start": 46.69,
+          "end": 49.16,
+          "speaker": "ze",
+          "direction": "Pausa antes, depois todo inchado",
+          "text": "Obrigado, filho. Também fiquei surpreendido.",
+          "audio": "audio/ep01-acampados/11-ze.wav",
+          "shot": "grande",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "shrug",
+              "at": 0.61
+            }
+          ],
+          "lipsync": "22001122222200000111111222200022200011100100022211110011121111111111111"
+        },
+        {
+          "id": "12-tia",
+          "start": 49.16,
+          "end": 54.85,
+          "speaker": "tia",
+          "direction": "Aos berros, assustada",
+          "text": "Ai, valha-me Nossa Senhora! Ó homem, queres montar uma tenda ou um prédio?!",
+          "audio": "audio/ep01-acampados/12-tia.wav",
+          "shot": "geral",
+          "action": "tentPop",
+          "moves": [
+            {
+              "who": "tia",
+              "x": -130,
+              "at": 0.3,
+              "duration": 0.35
+            },
+            {
+              "who": "tia",
+              "x": 0,
+              "at": 2.2,
+              "duration": 0.8
+            }
+          ],
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "leanBack",
+              "at": 0.3,
+              "duration": 1.4
+            }
+          ],
+          "lipsync": "000000000000000000000000001222222111002222221122001122222211111111222222111111122222211111100011100011111111111002222222002222111100222211002222222111111220000000000000"
+        },
+        {
+          "id": "13-ze",
+          "start": 54.85,
+          "end": 57.64,
+          "speaker": "ze",
+          "direction": "Vendedor de imobiliária",
+          "text": "É uma tenda familiar! Tem três quartos, sala e cozinha!",
+          "audio": "audio/ep01-acampados/13-ze.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "point",
+              "at": 0.3,
+              "duration": 1.85,
+              "dir": 1
+            }
+          ],
+          "lipsync": "112222002222222001111112222111111100222111222200111111111110001122222211112222000"
+        },
+        {
+          "id": "14-ginja",
+          "start": 57.64,
+          "end": 60.42,
+          "speaker": "ginja",
+          "direction": "Incrédulo",
+          "text": "Pai, isso não é uma tenda. É um T3!",
+          "audio": "audio/ep01-acampados/14-ginja.wav",
+          "shot": "medio",
+          "lipsync": "011222111111112211222022022222200110022222222111110022222222211111100000000000000"
+        },
+        {
+          "id": "15-ze",
+          "start": 60.42,
+          "end": 61.61,
+          "speaker": "ze",
+          "direction": "Todo orgulhoso",
+          "text": "E com vista para o Tejo!",
+          "audio": "audio/ep01-acampados/15-ze.wav",
+          "shot": "grande",
+          "act": "tentPlaque",
+          "lipsync": "111222000111222222221111111112222"
+        },
+        {
+          "id": "16-tia",
+          "start": 61.61,
+          "end": 67.47,
+          "speaker": "tia",
+          "direction": "Furiosa",
+          "text": "Vista para o Tejo?! Isso é um estacionamento, homem! Estás a montar a tenda em cima de um lugar de carros!",
+          "audio": "audio/ep01-acampados/16-tia.wav",
+          "shot": "geral",
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "stomp",
+              "at": 2.14
+            }
+          ],
+          "lipsync": "00110011111111110002222000111111111111111100011111111111112211112222112200011002222222220011111112211001102222220011111111111111111110011110011011000222222111111100000000000"
+        },
+        {
+          "id": "17-birra",
+          "start": 67.47,
+          "end": 70.57,
+          "speaker": "birra",
+          "direction": "Birra entra na tenda, dá três voltas e deita-se em cima das mantas",
+          "silence": 3.1,
+          "shot": "geral",
+          "focus": "birra",
+          "act": "birraTent"
+        },
+        {
+          "id": "18-ze",
+          "start": 70.57,
+          "end": 72.3,
+          "speaker": "ze",
+          "direction": "Satisfeito",
+          "text": "Pronto. Já temos o primeiro inquilino!",
+          "audio": "audio/ep01-acampados/18-ze.wav",
+          "shot": "medio",
+          "lipsync": "1112200001100011000111111111000111111111111222211"
+        },
+        {
+          "id": "19-tia",
+          "start": 72.3,
+          "end": 78.26,
+          "speaker": "tia",
+          "direction": "Comício de praça, voz de peixeira",
+          "text": "Ouçam bem! Nós queremos uma casa onde possamos viver sem ter de vender um rim para pagar a renda!",
+          "audio": "audio/ep01-acampados/19-tia.wav",
+          "shot": "grande",
+          "act": "tiaSign",
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "leanIn",
+              "at": 0.76,
+              "duration": 5.2,
+              "dir": 1
+            }
+          ],
+          "lipsync": "01122211111111111002222211110001112222000110001100011001002222222222222200222211122001111100111111111100022222112222222222221111111110022222222211122221111112222110000000000000"
+        },
+        {
+          "id": "20-ze",
+          "start": 78.26,
+          "end": 79.35,
+          "speaker": "ze",
+          "direction": "A pôr-se em bicos de pés",
+          "text": "E queremos uma varanda!",
+          "audio": "audio/ep01-acampados/20-ze.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "point",
+              "at": 0.2,
+              "duration": 0.89,
+              "dir": -1
+            }
+          ],
+          "lipsync": "110111111111110002222110022222"
+        },
+        {
+          "id": "21-ginja",
+          "start": 79.35,
+          "end": 83.08,
+          "speaker": "ginja",
+          "direction": "Exasperado",
+          "text": "Pai, estamos a pedir habitação acessível, não uma suite presidencial!",
+          "audio": "audio/ep01-acampados/21-ginja.wav",
+          "shot": "medio",
+          "gestures": [
+            {
+              "who": "ginja",
+              "type": "headShake",
+              "at": 0.3,
+              "duration": 1.66
+            }
+          ],
+          "lipsync": "01122111111110002221111111122222111111222211111111111111122111111111111100222222222211002222221100000000000000"
+        },
+        {
+          "id": "22-ze",
+          "start": 83.08,
+          "end": 86.05,
+          "speaker": "ze",
+          "direction": "Como quem cede muito",
+          "text": "Uma varanda pequena, então. Para a Birra fazer as necessidades.",
+          "audio": "audio/ep01-acampados/22-ze.wav",
+          "shot": "medio",
+          "lipsync": "112000222112200000111002200220022222220022222000111122000011222211111111111002000111110"
+        },
+        {
+          "id": "23-birra",
+          "start": 86.05,
+          "end": 87.19,
+          "speaker": "birra",
+          "direction": "Ladra e abana a cauda",
+          "audio": "audio/ep01-acampados/23-birra.wav",
+          "action": "bark2",
+          "shot": "medio",
+          "lipsync": "00022211100000022211100000000000"
+        },
+        {
+          "id": "24-tia",
+          "start": 87.19,
+          "end": 90.44,
+          "speaker": "tia",
+          "direction": "Remate seco, para a câmara",
+          "text": "A Birra ainda tem mais espaço do que nós lá em casa!",
+          "audio": "audio/ep01-acampados/24-tia.wav",
+          "shot": "grande",
+          "lipsync": "00111111111100111100022222222221111110022222221100011112222211112222112222221111111000000000000"
+        },
+        {
+          "id": "25-ze",
+          "start": 90.44,
+          "end": 92.13,
+          "speaker": "ze",
+          "direction": "Surpreendido",
+          "text": "Olha, recebi uma mensagem do senhorio!",
+          "audio": "audio/ep01-acampados/25-ze.wav",
+          "cutaway": {
+            "place": "telemovel"
+          },
+          "lipsync": "220022001111110011111000211111111111111111111111"
+        },
+        {
+          "id": "26-tia",
+          "start": 92.13,
+          "end": 94.09,
+          "speaker": "tia",
+          "direction": "Desconfiada",
+          "text": "O que é que ele quer agora?!",
+          "audio": "audio/ep01-acampados/26-tia.wav",
+          "shot": "grande",
+          "lipsync": "01100001000111110002222222222222221122211111100000000000"
+        },
+        {
+          "id": "27-ze",
+          "start": 94.09,
+          "end": 99.08,
+          "speaker": "ze",
+          "direction": "A ler devagar",
+          "text": "Diz aqui: Caro inquilino, tomei conhecimento de que está acampado em Lisboa. Gostaria de saber se pretende continuar com o arrendamento.",
+          "audio": "audio/ep01-acampados/27-ze.wav",
+          "cutaway": {
+            "place": "telemovel",
+            "messages": [
+              {
+                "from": "senhorio",
+                "text": "Caro inquilino, tomei conhecimento de que está acampado em Lisboa. Gostaria de saber se pretende continuar com o arrendamento."
+              }
+            ]
+          },
+          "lipsync": "111100011111122220011111111222001110011111110002211111111222211112200011111122220000001122221111110022110011002222111111222222111111100221111111111"
+        },
+        {
+          "id": "28-ginja",
+          "start": 99.08,
+          "end": 103.04,
+          "speaker": "ginja",
+          "direction": "Indignado",
+          "text": "Responde-lhe que estamos a protestar porque não conseguimos pagar a renda!",
+          "audio": "audio/ep01-acampados/28-ginja.wav",
+          "shot": "medio",
+          "lipsync": "00111100222111111100111111112222211001111111111122111111100001111111111111111111001111222211111111122110000000000000"
+        },
+        {
+          "id": "29-ze",
+          "start": 103.04,
+          "end": 103.81,
+          "speaker": "ze",
+          "direction": "Muito descontraído",
+          "text": "Já respondi.",
+          "audio": "audio/ep01-acampados/29-ze.wav",
+          "shot": "grande",
+          "lipsync": "111222111122111111110"
+        },
+        {
+          "id": "30-tia",
+          "start": 103.81,
+          "end": 105.28,
+          "speaker": "tia",
+          "direction": "Com medo da resposta",
+          "text": "E o que escreveste?!",
+          "audio": "audio/ep01-acampados/30-tia.wav",
+          "shot": "grande",
+          "lipsync": "001111111111122111111111001111100000000000"
+        },
+        {
+          "id": "31-ze",
+          "start": 105.28,
+          "end": 109.35,
+          "speaker": "ze",
+          "direction": "Todo convencido da piada",
+          "text": "Pode ficar descansado. A tenda já está montada. Só falta saber se também vai aumentar o preço do terreno!",
+          "audio": "audio/ep01-acampados/31-ze.wav",
+          "cutaway": {
+            "place": "telemovel",
+            "messages": [
+              {
+                "from": "senhorio",
+                "text": "Caro inquilino, tomei conhecimento de que está acampado em Lisboa. Gostaria de saber se pretende continuar com o arrendamento."
+              },
+              {
+                "from": "ze",
+                "text": "Pode ficar descansado. A tenda já está montada. Só falta saber se também vai aumentar o preço do terreno!"
+              }
+            ]
+          },
+          "lipsync": "112111122221111111222211002222222111111112211222211221111111111122221100111111101100222112200221000111111100221222222110"
+        },
+        {
+          "id": "32-tia",
+          "start": 109.35,
+          "end": 110.75,
+          "speaker": "tia",
+          "direction": "Tia Zé fica a olhar para ele, incrédula",
+          "silence": 1.4,
+          "shot": "grande",
+          "focus": "tia"
+        },
+        {
+          "id": "33-tia",
+          "start": 110.75,
+          "end": 112.47,
+          "speaker": "tia",
+          "direction": "Desistência total",
+          "text": "Tu não tens remédio!",
+          "audio": "audio/ep01-acampados/33-tia.wav",
+          "shot": "grande",
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "headShake",
+              "at": 0.1,
+              "duration": 1.62
+            }
+          ],
+          "lipsync": "0011110002200001111111002222211111111000000000000"
+        },
+        {
+          "id": "34-ginja",
+          "start": 112.47,
+          "end": 115.71,
+          "speaker": "ginja",
+          "direction": "Calmo, sincero",
+          "text": "Pelo menos estamos aqui juntos por uma causa importante.",
+          "audio": "audio/ep01-acampados/34-ginja.wav",
+          "shot": "geral",
+          "act": "night",
+          "lipsync": "00111111001111111111220011111111111111000110001111220022222222111100022222211111100000000000000"
+        },
+        {
+          "id": "35-tia",
+          "start": 115.71,
+          "end": 119.71,
+          "speaker": "tia",
+          "direction": "Terna, pela primeira vez",
+          "text": "É verdade, filho. Toda a gente devia ter direito a uma casa digna.",
+          "audio": "audio/ep01-acampados/35-tia.wav",
+          "shot": "medio",
+          "lipsync": "001200022112222110001111100022222211112222112211111112211110022221111111000222200022222111111111111111100000000000000"
+        },
+        {
+          "id": "36-ze",
+          "start": 119.71,
+          "end": 120.93,
+          "speaker": "ze",
+          "direction": "Solene",
+          "text": "E eu já tomei uma decisão.",
+          "audio": "audio/ep01-acampados/36-ze.wav",
+          "shot": "medio",
+          "lipsync": "1111111111111220011111111111111110"
+        },
+        {
+          "id": "37-tia",
+          "start": 120.93,
+          "end": 121.95,
+          "speaker": "tia",
+          "direction": "Curta",
+          "text": "Qual?",
+          "audio": "audio/ep01-acampados/37-tia.wav",
+          "shot": "grande",
+          "lipsync": "0110022222211111110000000000"
+        },
+        {
+          "id": "38-ze",
+          "start": 121.95,
+          "end": 123.43,
+          "speaker": "ze",
+          "direction": "Importante",
+          "text": "Amanhã vou falar com o presidente da câmara.",
+          "audio": "audio/ep01-acampados/38-ze.wav",
+          "shot": "medio",
+          "lipsync": "110122222222220000000110001111222200222220"
+        },
+        {
+          "id": "39-ginja",
+          "start": 123.43,
+          "end": 124.38,
+          "speaker": "ginja",
+          "direction": "Desconfiado",
+          "text": "Para quê?",
+          "audio": "audio/ep01-acampados/39-ginja.wav",
+          "shot": "medio",
+          "lipsync": "00112200011111111110000000"
+        },
+        {
+          "id": "40-ze",
+          "start": 124.38,
+          "end": 129.65,
+          "speaker": "ze",
+          "direction": "Empreendedor, pausa antes da piada",
+          "text": "Para pedir licença para abrir um restaurante dentro da tenda. Já que estamos aqui, ao menos temos de tirar algum rendimento disto!",
+          "audio": "audio/ep01-acampados/40-ze.wav",
+          "shot": "grande",
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "point",
+              "at": 2.77,
+              "duration": 1.66,
+              "dir": 1
+            }
+          ],
+          "lipsync": "011001111111111111111100222000111111111111222211111122222221100111122222000011111112200000011110002221111111111111111122222222111111100001122221111000222110"
+        },
+        {
+          "id": "41-tia",
+          "start": 129.65,
+          "end": 131.12,
+          "speaker": "tia",
+          "direction": "Grito longo",
+          "text": "Ó Zéééé!",
+          "audio": "audio/ep01-acampados/41-tia.wav",
+          "shot": "geral",
+          "gestures": [
+            {
+              "who": "tia",
+              "type": "stomp",
+              "at": 0.05
+            }
+          ],
+          "lipsync": "022222222222221111111111111110000000000000"
+        },
+        {
+          "id": "42-birra",
+          "start": 131.12,
+          "end": 132.26,
+          "speaker": "birra",
+          "direction": "Acorda, ladra e faz cair a placa da tenda",
+          "audio": "audio/ep01-acampados/42-birra.wav",
+          "action": "bark2",
+          "shot": "geral",
+          "act": "plaqueFall",
+          "lipsync": "00022211100000022211100000000000"
+        },
+        {
+          "id": "43-none",
+          "start": 132.26,
+          "end": 136.46,
+          "speaker": "none",
+          "direction": "Corte para preto, texto final",
+          "silence": 3.0,
+          "cutaway": {
+            "place": "cartao",
+            "text": "EM LISBOA, ATÉ PARA ACAMPAR É PRECISO TER LOCALIZAÇÃO."
+          }
+        }
+      ],
+      "music": "audio/ep01-acampados/musica.wav"
+    }
+  },
+  {
     "id": "ep01-a-manifestacao-do-ginja",
     "approved": false,
     "title": "A Manifestação do Ginja | Escravos do Sistema",
@@ -23,64 +705,180 @@
         {
           "id": "01-ze",
           "start": 0.0,
-          "end": 8.23,
+          "end": 6.97,
           "speaker": "ze",
           "direction": "Voz grave, rabugento",
-          "text": "Ó Ginja! Já são onze da manhã e tu ainda estás colado a essa cadeira a beber a Bock Mor? Vai trabalhar, malandro!",
+          "text": "Ó Ginja! Já são onze da manhã e tu ainda estás colado a essa cadeira a beber cerveja? Vai trabalhar, malandro!",
           "audio": "audio/ep01/01-ze.wav",
-          "lipsync": "012221111111111111222211111100000000011222211111111111100022222211111111111112211111111111111111111111111111110001111111111111111111111222200011111111111111111122111111112211222222222221100000000111111111100222111110021111111111111111110"
+          "lipsync": "0121112222111111111111110000000001121111122222211110002100022111111110001111111111111111122002222221111111111111111122000111111111112221111111111000000000000111111111111221111002212222111111111111111",
+          "moves": [
+            {
+              "who": "ze",
+              "x": 100,
+              "at": 0.3,
+              "duration": 0.9
+            }
+          ],
+          "gestures": [
+            {
+              "who": "ze",
+              "type": "point",
+              "dir": 1,
+              "at": 6.37,
+              "duration": 1.59
+            }
+          ]
         },
         {
           "id": "02-ginja",
-          "start": 8.23,
-          "end": 18.27,
+          "start": 6.97,
+          "end": 15.13,
           "speaker": "ginja",
           "direction": "Ginga descontraída",
           "text": "Yá, tudo bem, tio Zé... Calma, pá. Hoje não dá para ir trabalhar, yá? Há uma manifestação nacional... muito importante para o país, yá?",
           "audio": "audio/ep01/02-ginja.wav",
-          "lipsync": "111111111100011111111111111111111100011111111112222222222211111100011111111111111221111111111111221111111100011111122222221111222222222222222221111220022222211000111222222111111111100022222222221111111111000220001111112222222211110011111111100222211220011111111111111111111111111220011111111"
+          "lipsync": "0112222222222111111222222222222211111111111111122222222001110000022222222211000001221111112200222222222222211222222222222222221111111111110000000001100220001111122111122111111222221111111111112222000222111111111111111112222222222222000",
+          "gestures": [
+            {
+              "who": "ginja",
+              "type": "leanBack",
+              "at": 0.24,
+              "duration": 7.31
+            },
+            {
+              "who": "ginja",
+              "type": "shrug",
+              "at": 4.06
+            },
+            {
+              "who": "ginja",
+              "type": "shrug",
+              "at": 7.48
+            },
+            {
+              "who": "ze",
+              "type": "headShake",
+              "at": 4.88,
+              "duration": 1.14
+            }
+          ],
+          "cutaway": {
+            "place": "acampada",
+            "from": 4.75
+          }
         },
         {
           "id": "03-tia",
-          "start": 18.27,
-          "end": 26.94,
+          "start": 15.13,
+          "end": 20.63,
           "speaker": "tia",
           "direction": "Voz muito alta, sabichona",
           "text": "Manifestação o teu avô! Tu queres é palhaçada e cerveja de borla! Vai mas é ver se eu estou na esquina, calaceiro!",
           "audio": "audio/ep01/03-tia.wav",
-          "lipsync": "1111122221122111111222222222111100111122112222110001111111100001100002221111111111111111111111111222222221111111110022222112211222222222221111111111110002222222111111222222211222211111122222220002200002222111111111122221111111222222222222112221112211"
+          "lipsync": "01111111111220000111222211110000012222222211110001121111222211111111111111111002222222221100000011002211222211111112222111111220000000022222112211111111110",
+          "moves": [
+            {
+              "who": "ze",
+              "x": -200,
+              "at": 0.06,
+              "duration": 0.57
+            },
+            {
+              "who": "tia",
+              "x": 300,
+              "at": 0.13,
+              "duration": 0.89
+            }
+          ],
+          "gestures": [
+            {
+              "who": "ginja",
+              "type": "slump",
+              "at": 0.38,
+              "duration": 4.63
+            },
+            {
+              "who": "tia",
+              "type": "leanIn",
+              "dir": 1,
+              "at": 1.27,
+              "duration": 2.85
+            },
+            {
+              "who": "tia",
+              "type": "stomp",
+              "at": 4.69
+            }
+          ]
         },
         {
           "id": "04-ginja",
-          "start": 26.94,
-          "end": 32.0,
+          "start": 20.63,
+          "end": 25.33,
           "speaker": "ginja",
           "direction": "Arrastado, preguiçoso",
           "text": "Yá... já, já vou... mas primeiro temos de lutar pelos nossos direitos, yá tudo bem?",
           "audio": "audio/ep01/04-ginja.wav",
-          "lipsync": "0112222002221111111100022111110022221111001110001111110001110002222111111110002110011122221111111222222221111112220011111110002222211111111110"
-        },
-        {
-          "id": "05-birra",
-          "start": 32.0,
-          "end": 33.39,
-          "speaker": "birra",
-          "direction": "Ladra duas vezes a dar razão à Tia Zé e abana-se todo",
-          "text": "ÃO! ÃO!",
-          "action": "bark2",
-          "audio": "audio/ep01/05-birra.wav",
-          "lipsync": "00022211100000022211100000000000"
+          "lipsync": "01222221122222111111111111112211111221111001111001111100011110022221100011111001111111122211111111220000112211112222222221111111100",
+          "gestures": [
+            {
+              "who": "ginja",
+              "type": "shrug",
+              "at": 0.28
+            },
+            {
+              "who": "ginja",
+              "type": "leanIn",
+              "dir": -1,
+              "at": 1.86,
+              "duration": 2.04
+            },
+            {
+              "who": "tia",
+              "type": "headShake",
+              "at": 2.79,
+              "duration": 1.11
+            }
+          ]
         },
         {
           "id": "06-ginja",
-          "start": 33.39,
-          "end": 38.54,
+          "start": 25.33,
+          "end": 29.66,
           "speaker": "ginja",
-          "direction": "Abre mais uma Bock Mor (Tshhh!) e responde, arrastado",
+          "direction": "Abre mais uma lata de cerveja (Tshhh!) e responde, arrastado",
           "text": "Yá... amanhã sem falta, yá?",
           "action": "canOpen",
           "audio": "audio/ep01/06-ginja.wav",
-          "lipsync": "000000000000000000000000000000112220022111111111100011111111111112222000111111111111111111122110001111111111"
+          "lipsync": "00000000000000000000000000000112211112222221111111112222111111111111222221111111100",
+          "moves": [
+            {
+              "who": "tia",
+              "x": 0,
+              "at": 2.19,
+              "duration": 1.09
+            },
+            {
+              "who": "ze",
+              "x": 0,
+              "at": 2.19,
+              "duration": 0.84
+            }
+          ],
+          "gestures": [
+            {
+              "who": "ginja",
+              "type": "leanBack",
+              "at": 1.01,
+              "duration": 2.94
+            },
+            {
+              "who": "ze",
+              "type": "headShake",
+              "at": 2.52,
+              "duration": 1.01
+            }
+          ]
         }
       ]
     }

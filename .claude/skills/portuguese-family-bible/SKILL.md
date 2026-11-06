@@ -45,7 +45,7 @@ Quando um destes ficheiros mudar, atualizar esta skill.
 - Colete de ganga rasgado sem mangas com picos e crachás genéricos; t-shirt preta curta com caveira e raios
   inventados (barriga à mostra); calções de ganga rasgados com corrente; pulseira de couro com picos;
   peúgas brancas com riscas pretas; ténis pretos de cano alto.
-- Adereço: lata **BOCK MOR** (inventada: dourada, faixa verde-escura, rótulo branco).
+- Adereço: lata de cerveja **sem marca** (dourada, faixa verde-escura, rótulo creme liso, sem nome). Diz-se só "cerveja".
 - Fala: jovem, arrastado, preguiçoso, muito "yá".
 - A confirmar: biqueira branca dos ténis. Poses em falta: falar para a câmara, braços cruzados, cartaz, sofá, com o Birra.
 
@@ -53,14 +53,15 @@ Quando um destes ficheiros mudar, atualizar esta skill.
 - Buldogue de língua de fora, coleira preta com medalha dourada em forma de osso.
 - Não fala: dois latidos curtos ("ÃO! ÃO!"), abana-se todo.
 
-## Vozes (decisão do João, 04/11/2026: manter as atuais)
-| Personagem | Motor e voz | Estado |
-|---|---|---|
-| Zé Manel | ElevenLabs "Açougueirão" (take 1) | provisória |
-| Tia Zé | ElevenLabs "Lucinda" | por aprovar |
-| Ginja | por escolher | — |
-| Birra | latido sintetizado (`tools/voices.py`) | provisório |
-Configuração técnica em `content/vozes.json`. Os guiões são sempre em português europeu, mesmo com vozes de sotaque brasileiro.
+## Vozes (oficiais desde 06/11/2026, escolhidas pelo João)
+Todas grátis e locais, em português europeu, sem eco (WPE em todas as falas).
+| Personagem | Motor e voz | No episódio | Estado |
+|---|---|---|---|
+| Zé Manel | Qwen3-TTS, clone de `refs/ze-v1-limpo.wav` ("Zé v1") | falas sem eco a 1,6× | oficial (05/11) |
+| Tia Zé | Chatterbox pt-PT híbrido "H1" (pronúncia do Piper tugão + timbre da ref v8 sem eco) | 1,15×, nunca mais rápido | oficial (06/11) |
+| Ginja | Chatterbox pt-PT híbrido "v3" (ref `refs/ginja-qwen-v3-sem-eco.wav`, exag 0.6, cfg 0.4) | 1,1× | oficial (06/11) |
+| Birra | latido sintetizado (`tools/voices.py`) | — | provisório |
+Não usar vozes brasileiras nem serviços pagos (ElevenLabs, HF PRO) sem o OK do João. Como gerar cada voz: `content/vozes.json`. Os guiões são sempre em português europeu.
 
 ## Regras de identidade
 - Sem marcas reais, logótipos ou emblemas (roupa, latas, ténis, cartazes). Usar marcas inventadas.

@@ -13,7 +13,7 @@ Antes de escrever, ler a skill `portuguese-family-bible` (personagens, relaçõe
 3. **Gancho nos primeiros 3 s** (a primeira fala já é conflito ou absurdo, sem apresentações).
 4. **Fecho com remate**. Normalmente a Tia Zé tem a última palavra cínica, ou o Birra dá a reação.
 5. Humor sarcástico do sistema: burocracia, Finanças, Loja do Cidadão, Chave Móvel Digital, filas, horários de repartição, condomínio, cunhas, "volte amanhã". O alvo é o sistema, nunca grupos de pessoas.
-6. Sem marcas reais nem figuras públicas identificáveis. Sem cigarros. Bebida só a BOCK MOR inventada.
+6. Sem marcas reais nem figuras públicas identificáveis. Sem cigarros. Bebida: só "cerveja", sem marca (nem inventada).
 7. Opinião sem filtro: se o gag for fraco, dizê-lo e propor melhor.
 
 ## Processo (o João já rejeitou piadas fracas duas vezes)

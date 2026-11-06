@@ -9,14 +9,14 @@ Referência visual: `portuguese-family-bible` + imagens em `Documents\Casa Criat
 
 ## 1. Continuidade visual (por personagem em cena)
 - [ ] Silhueta, cabeça e proporções iguais às referências aprovadas.
-- [ ] Roupa base correta (Zé: fio de ouro, peúgas berrantes · Tia Zé: avental roxo **ou** vermelho com águia genérica · Ginja: crista vermelha, colete de ganga com picos, t-shirt caveira, lata BOCK MOR · Birra: coleira preta, medalha de osso).
+- [ ] Roupa base correta (Zé: fio de ouro, peúgas berrantes · Tia Zé: avental roxo **ou** vermelho com águia genérica · Ginja: crista vermelha, colete de ganga com picos, t-shirt caveira, lata de cerveja sem marca · Birra: coleira preta, medalha de osso).
 - [ ] Uma mudança de roupa só é válida se o guião a pede e o João a aprovou; registar no episódio.
 - [ ] Mesma versão de avental da Tia Zé ao longo de todo o episódio.
 - [ ] Cenário igual entre cenas do mesmo local (ex.: cozinha `scenery/Kitchen.tsx`).
 
 ## 2. Marcas e moderação
 - [ ] Nenhum logótipo, emblema ou marca real reconhecível (ténis do Zé e do Ginja: pendentes de correção).
-- [ ] Sem cigarros. Bebida só BOCK MOR.
+- [ ] Sem cigarros. Bebida só cerveja sem marca (rótulo liso).
 
 ## 3. Áudio e voz
 - [ ] Cada personagem usa a voz registada em `content/vozes.json`; nenhuma troca a meio.

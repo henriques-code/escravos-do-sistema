@@ -23,5 +23,5 @@ Na prática:
 
 ## Outras regras do projeto
 - Português europeu.
-- Sem marcas reais, emblemas ou cigarros nas imagens e vídeos (lata inventada: BOCK MOR).
+- Sem marcas reais, emblemas ou cigarros nas imagens e vídeos (a lata do Ginja é cerveja sem marca: rótulo creme liso, sem nome).
 - Não alterar ficheiros de sistema do Windows; trabalhar só dentro das pastas do projeto.

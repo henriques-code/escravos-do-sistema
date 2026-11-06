@@ -2,27 +2,46 @@
   "_nota": "Voz de cada speaker. Os ficheiros de cada cena vão para public/<audio>. 'piper' = parâmetros das vozes provisórias geradas por tools/voices.py (pitch < 1 mais grave, > 1 mais agudo; length > 1 mais lento).",
   "ze": {
     "label": "ZÉ",
-    "motor": "ElevenLabs",
-    "voz": "Açougueirão (take 1)",
-    "estado": "provisória",
+    "motor": "Qwen3-TTS (clone de refs/ze-v1-limpo.wav)",
+    "voz": "Zé v1",
+    "estado": "escolhida pelo João (05/11)",
     "direcao": "Grave, rouca, rabugenta, voz de bairro",
-    "piper": { "pitch": 0.84, "length": 0.98, "noise_w": 0.8, "volume": 1.0 }
+    "piper": {
+      "pitch": 0.84,
+      "length": 0.98,
+      "noise_w": 0.8,
+      "volume": 1.0
+    },
+    "gerar": "tts-lab/ze_episodio.py + corta_falas.py; tira_eco.py --wpe em cada fala; voices.py --ficheiros ze=<pasta>/falas-sem-eco@1.6"
   },
   "tia": {
     "label": "TIA ZÉ",
-    "motor": "ElevenLabs",
-    "voz": "Lucinda",
-    "estado": "por aprovar (sotaque brasileiro)",
+    "motor": "Chatterbox pt-PT local (híbrido: pronúncia do Piper tugão + timbre da ref Qwen v8 sem eco)",
+    "voz": "Tia H1",
+    "estado": "escolhida pelo João (06/11)",
     "direcao": "Muito alta, sabichona, sem papas na língua",
-    "piper": { "pitch": 1.32, "length": 0.92, "noise_w": 0.9, "volume": 1.15 }
+    "piper": {
+      "pitch": 1.12,
+      "length": 1.12,
+      "noise_w": 0.9,
+      "volume": 1.1
+    },
+    "_nota_piper": "06/11: o João achou a Tia acelerada e estridente (pitch 1.32, ~270 Hz). Agora ~240 Hz e ritmo normal.",
+    "gerar": "tts-lab/hibrido_episodio.py <ep> tia refs/tia-qwen-v8-wpe.wav <pasta> (SEEDS/IDS para refazer); voices.py --ficheiros tia=<pasta>/falas@1.15"
   },
   "ginja": {
     "label": "GINJA",
-    "motor": "por escolher",
-    "voz": "por escolher",
-    "estado": "por escolher",
+    "motor": "Chatterbox pt-PT local (híbrido: pronúncia do Piper tugão + timbre da ref Qwen ginja-v3 sem eco)",
+    "voz": "Ginja v3 híbrido",
+    "estado": "escolhida pelo João (06/11)",
     "direcao": "Jovem, arrastado, preguiçoso, muito 'yá'",
-    "piper": { "pitch": 1.08, "length": 1.22, "noise_w": 1.0, "volume": 0.95 }
+    "piper": {
+      "pitch": 1.08,
+      "length": 1.22,
+      "noise_w": 1.0,
+      "volume": 0.95
+    },
+    "gerar": "tts-lab/hibrido_episodio.py <ep> ginja refs/ginja-qwen-v3-sem-eco.wav <pasta> 0.6 0.4; voices.py --ficheiros ginja=<pasta>/falas@1.1"
   },
   "birra": {
     "label": "BIRRA",

@@ -20,6 +20,7 @@ PROTÓTIPO: as vozes Piper servem para testar ritmo e sincronismo, não para pub
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import wave
@@ -52,6 +53,8 @@ def piper(text: str, length: float, noise_w: float) -> np.ndarray:
         input=text.encode("utf-8"),
         capture_output=True,
         check=True,
+        # Sem isto, o Python do Piper no Windows lê o texto em cp1252 e diz "a til" em vez de "ó".
+        env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
     )
     return np.frombuffer(result.stdout, dtype=np.int16).astype(np.float32) / 32768
 
@@ -100,6 +103,25 @@ def tshhh() -> np.ndarray:
     noise = rng.standard_normal(n)
     hiss = np.diff(noise, prepend=0)  # passa-altos simples: chiado
     return np.concatenate([pop, hiss * envelope(n, 0.01, 0.22) * 0.35, silence(0.25)])
+
+
+def whoosh() -> np.ndarray:
+    """Tenda iglu a abrir de repente: sopro de pano que sobe e acaba num "flap" (0,8 s)."""
+    rng = np.random.default_rng(3)
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    # ruído filtrado cada vez mais agudo (média móvel que encurta)
+    out = np.zeros(n)
+    for i, w in enumerate(np.linspace(40, 4, 6)):
+        seg = slice(i * n // 6, (i + 1) * n // 6)
+        out[seg] = np.convolve(noise, np.ones(int(w)) / int(w), mode="same")[seg]
+    swell = np.sin(np.pi * t / t[-1]) ** 2
+    flap = rng.standard_normal(int(0.06 * SR)) * envelope(int(0.06 * SR), 0.002, 0.02)
+    return np.concatenate([out * swell * 1.6, flap * 0.7, silence(0.19)]).astype(np.float32)
+
+
+SFX = {"canOpen": tshhh, "tentPop": whoosh}
 
 
 def write_wav(path: Path, audio: np.ndarray) -> None:
@@ -162,13 +184,77 @@ def read_wav(path: Path) -> np.ndarray:
     return audio
 
 
+def level(audio: np.ndarray, target_db: float = -14.0) -> np.ndarray:
+    """Põe as vozes oficiais ao mesmo volume das do Piper (RMS da fala a -14 dBFS, picos limitados)."""
+    active = audio[np.abs(audio) > 0.01]
+    if not len(active):
+        return audio
+    gain = 10 ** (target_db / 20) / np.sqrt(np.mean(active ** 2))
+    out = audio * gain
+    peak = np.abs(out).max()
+    if peak > 0.95:  # limitador suave: comprime só os picos
+        out = np.tanh(out / 0.95) * 0.95
+    return out.astype(np.float32)
+
+
+def atempo(audio: np.ndarray, factor: float) -> np.ndarray:
+    """Muda a velocidade sem mudar o tom (filtro atempo do ffmpeg)."""
+    if abs(factor - 1) < 1e-3:
+        return audio
+    with tempfile.TemporaryDirectory() as tmp:
+        src, dst = Path(tmp) / "in.wav", Path(tmp) / "out.wav"
+        write_wav(src, audio)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-filter:a", f"atempo={factor}",
+                        "-ar", str(SR), "-ac", "1", str(dst)], check=True)
+        return read_wav(dst)
+
+
+def tighten_pauses(audio: np.ndarray, max_pause: float) -> np.ndarray:
+    """Encurta as pausas dentro de uma fala (vozes oficiais respiram mais do que o ritmo de um short pede)."""
+    hop = SR // 100
+    rms = np.array([np.sqrt(np.mean(audio[i:i + hop] ** 2)) for i in range(0, len(audio), hop)])
+    quiet = rms < 0.012
+    keep = np.ones(len(rms), bool)
+    i = 0
+    while i < len(rms):
+        if quiet[i]:
+            j = i
+            while j < len(rms) and quiet[j]:
+                j += 1
+            run = j - i
+            limit = int(max_pause * 100)
+            if run > limit and i > 0 and j < len(rms):  # só pausas a meio (as pontas já vêm aparadas)
+                cut = run - limit
+                keep[i + limit // 2:i + limit // 2 + cut] = False
+            i = j
+        else:
+            i += 1
+    parts = [audio[k * hop:(k + 1) * hop] for k in range(len(rms)) if keep[k]]
+    return np.concatenate(parts) if parts else audio
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("episodio", nargs="?", help="id do episódio em content/queue.json")
     parser.add_argument("--lipsync", choices=["rhubarb", "volume"], default="rhubarb")
     parser.add_argument("--so-lipsync", action="store_true", help="não gera áudio nem mexe nos tempos")
+    parser.add_argument("--rate", type=float, default=1.0, help="ritmo das falas: < 1 mais depressa (ex.: 0.85)")
+    parser.add_argument("--gap", type=float, default=GAP, help=f"pausa entre falas em segundos (por omissão {GAP})")
+    parser.add_argument("--ficheiros", action="append", default=[], metavar="SPEAKER=PASTA[@TEMPO]",
+                        help="usa PASTA/<id-da-cena>.wav (voz oficial já gerada) em vez do Piper; @TEMPO acelera só esse")
+    parser.add_argument("--tempo-ficheiros", type=float, default=1.0,
+                        help="acelera os --ficheiros sem mudar o tom (ffmpeg atempo), ex.: 1.4")
+    parser.add_argument("--pausa-max", type=float, default=0.22,
+                        help="encurta as pausas dentro das falas dos --ficheiros a este máximo (s)")
     args = parser.parse_args()
     speech_lipsync = rhubarb_lipsync if args.lipsync == "rhubarb" else lipsync
+    # --ficheiros ze=PASTA@1.6 : pasta das falas oficiais e (opcional) a velocidade só dessa personagem
+    files, tempos = {}, {}
+    for f in args.ficheiros:
+        who, spec = f.split("=", 1)
+        folder, _, tempo = spec.partition("@")
+        files[who] = Path(folder)
+        tempos[who] = float(tempo) if tempo else args.tempo_ficheiros
 
     queue_path = ROOT / "content" / "queue.json"
     queue = json.loads(queue_path.read_text(encoding="utf-8"))
@@ -183,8 +269,8 @@ def main() -> None:
             audio = read_wav(ROOT / "public" / scene["audio"])
             if scene.get("action") == "bark2":
                 mouth = lipsync(audio)
-            elif scene.get("action") == "canOpen":
-                skip = len(tshhh())  # o WAV começa com o som da lata: boca fechada até à fala
+            elif scene.get("action") in SFX:
+                skip = len(SFX[scene["action"]]())  # o WAV começa com o efeito: boca fechada até à fala
                 mouth = "0" * round(skip / SR * FPS) + speech_lipsync(audio[skip:])
             else:
                 mouth = speech_lipsync(audio)
@@ -195,16 +281,29 @@ def main() -> None:
 
     t = 0.0
     for scene in item["props"]["scenes"]:
+        if "silence" in scene:
+            # Cena sem fala (reação, ação muda, cartão final): só ocupa tempo.
+            scene["start"] = round(t, 2)
+            scene["end"] = round(t + scene["silence"], 2)
+            t = scene["end"]
+            print(f"{scene['id']}: {scene['start']:.2f}s -> {scene['end']:.2f}s (sem fala)")
+            continue
         if scene["speaker"] == "none" or "audio" not in scene:
             continue
         if scene.get("action") == "bark2":
             audio = two_barks()
             mouth = lipsync(audio)
         else:
-            audio = speak(scene["text"], voices[scene["speaker"]]["piper"])
+            if scene["speaker"] in files:
+                audio = tighten_pauses(read_wav(files[scene["speaker"]] / f"{scene['id']}.wav"), args.pausa_max)
+                audio = level(atempo(audio, tempos[scene["speaker"]]))
+            else:
+                cfg = dict(voices[scene["speaker"]]["piper"])
+                cfg["length"] *= args.rate
+                audio = speak(scene["text"], cfg)
             mouth = speech_lipsync(audio)
-            if scene.get("action") == "canOpen":
-                sfx = tshhh()
+            if scene.get("action") in SFX:
+                sfx = SFX[scene["action"]]()
                 # A boca fica fechada durante o som da lata; só mexe na fala.
                 mouth = "0" * round(len(sfx) / SR * FPS) + mouth
                 audio = np.concatenate([sfx, audio])
@@ -212,7 +311,7 @@ def main() -> None:
         write_wav(ROOT / "public" / scene["audio"], audio)
         duration = len(audio) / SR
         scene["start"] = round(t, 2)
-        scene["end"] = round(t + duration + GAP, 2)
+        scene["end"] = round(t + duration + args.gap, 2)
         scene["lipsync"] = mouth
         t = scene["end"]
         print(f"{scene['id']}: {scene['start']:.2f}s -> {scene['end']:.2f}s")

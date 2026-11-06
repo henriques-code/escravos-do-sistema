@@ -1,6 +1,6 @@
 import { interpolate } from "remotion";
 
-// Efeito da lata BOCK MOR a abrir: espuma a saltar e "TSHHH!" em estilo banda desenhada.
+// Efeito da lata de cerveja a abrir: espuma a saltar e "TSHHH!" em estilo banda desenhada.
 // `can` = posição da lata no ecrã; `textDx`/`textDy` = onde fica o texto em relação à lata.
 export const CanOpen: React.FC<{
   frameInScene: number;

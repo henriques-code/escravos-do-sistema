@@ -180,7 +180,7 @@ A voz é constante. O tom varia em três eixos.
 | **tu** (forma de tratamento) | Entre as personagens | você | "Tu queres é palhaçada" |
 | **yá** | Só o Ginja | "sim, claro" | "Yá, tudo bem…" |
 | **pá** | Calma, desabafo (Ginja; pode servir aos outros com moderação) | "cara" | "Calma, pá." |
-| **Bock Mor** | A lata do Ginja (marca inventada) | qualquer marca real | "…a beber a Bock Mor?" |
+| **cerveja** | A lata do Ginja (sem marca, nem inventada) | qualquer nome de marca | "…a beber cerveja?" |
 | **Escravos do Sistema / Casa Criativa** | Série e marca | — | — |
 
 ### Insultos permitidos (de bairro, em tom de comédia)
@@ -211,7 +211,7 @@ Esta imagem é uma boa referência de **atmosfera**, não um ficheiro final para
 | Elemento na imagem | Problema | Troca recomendada |
 |---|---|---|
 | T-shirt "AC/DC" e crachá igual | Marca real | T-shirt com caveira e raios inventados (já definido para o Ginja) |
-| Garrafa "SUPER BOCK" | Marca real; a regra pede a lata inventada | Lata **BOCK MOR** (dourada, faixa verde-escura, rótulo branco) |
+| Garrafa "SUPER BOCK" | Marca real | Lata de cerveja **sem marca** (dourada, faixa verde-escura, rótulo creme liso) |
 | Saco "Doritos" | Marca real | Saco genérico sem logótipo |
 | Cinzeiro com beatas | Cigarros (moderação) | Retirar ou trocar por prato/pires |
 | Crachá com bandeira do Reino Unido | Emblema reconhecível | Crachá genérico |
@@ -229,14 +229,14 @@ Esta imagem é uma boa referência de **atmosfera**, não um ficheiro final para
 Porque funciona: volume máximo; idioma popular português ("o teu avô"); desmonta a desculpa em 8 s; trata por "tu"; insulto de bairro; remate pronto para o Ginja responder.
 
 ### Exemplo certo (cena 06 — Ginja, remate do episódio)
-> "Yá… amanhã sem falta, yá?" (a abrir mais uma Bock Mor)
+> "Yá… amanhã sem falta, yá?" (a abrir mais uma lata de cerveja)
 
-Porque funciona: o Ginja não ganha nem perde, adia. O gesto diz mais do que a fala. A marca é inventada.
+Porque funciona: o Ginja não ganha nem perde, adia. O gesto diz mais do que a fala. A lata não tem marca.
 
 ### Exemplo a evitar (construído para ilustrar as regras; não vem de nenhuma fonte)
 > "Cara, você tá de brincadeira? Vai trabalhar, vagabundo, e deixa a Super Bock!"
 
-O que está mal: brasileirismos ("cara", "você", "tá", "vagabundo"), marca real, perde o "Ó Ginja!" que dá o ritmo. Correção: "Ó Ginja! Estás a gozar comigo? Vai trabalhar, malandro, e larga a Bock Mor!"
+O que está mal: brasileirismos ("cara", "você", "tá", "vagabundo"), marca real, perde o "Ó Ginja!" que dá o ritmo. Correção: "Ó Ginja! Estás a gozar comigo? Vai trabalhar, malandro, e larga a cerveja!"
 
 ---
 

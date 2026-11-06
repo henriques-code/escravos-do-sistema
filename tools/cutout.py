@@ -16,6 +16,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from lata_sem_marca import LABEL, blank_label
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
     r"C:\Users\Joaop\Documents\Casa Criativa animação\01-Personagens"
@@ -57,6 +59,7 @@ CHARACTERS = {
     },
     "ginja": {
         "base": "Ginja/Ginja-v2-lata-BOCK-MOR.png",
+        "blank_label": True,  # a imagem original tem a lata com nome; no vídeo fica sem marca
         "jaw": [(642, 126), (700, 124), (702, 190), (640, 190)],
         "seam": (670, 127),
         "mouth_rx": 19,
@@ -79,7 +82,7 @@ def chroma_key(img: Image.Image) -> Image.Image:
     rgb = np.asarray(img.convert("RGB")).astype(np.float32)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     dominance = g - np.maximum(r, b)
-    # Só pixels verdes *claros* são fundo; protege verdes escuros (ex.: faixa da lata BOCK MOR).
+    # Só pixels verdes *claros* são fundo; protege verdes escuros (ex.: faixa verde-escura da lata).
     alpha = 1.0 - np.clip((dominance - 20.0) / 40.0, 0.0, 1.0)
     alpha = np.where(g > 100, alpha, 1.0)
 
@@ -139,6 +142,10 @@ def main() -> None:
         if arm_layers:
             erase(base_body, [arm["erase"] for arm in cfg["arms"]])
         base_body.crop(crop).save(out_dir / "base.png", optimize=True)
+        if cfg.get("blank_label"):
+            # Lata de cerveja sem marca: apaga o nome do rótulo (ver tools/lata_sem_marca.py).
+            img = blank_label(Image.open(out_dir / "base.png"), **LABEL)
+            img.save(out_dir / "base.png", optimize=True)
         rig = {"width": crop[2] - ox, "height": crop[3] - oy, "base": f"personagens/{cid}/base.png"}
 
         if arm_layers:

@@ -14,6 +14,13 @@ export interface CharacterPngProps {
   frameOffset?: number;
   /** Abana-se todo (ex.: o Birra contente). */
   wiggle?: boolean;
+  /** Graus extra para cada braço solto (gesto de apontar), somados à gesticulação. */
+  armBoost?: [number, number];
+  /** Desenhado por trás do corpo, nas coordenadas do PNG, e mexe com ele (ex.: o pau de um cartaz). */
+  behind?: React.ReactNode;
+  /** Adereços presos a cada braço solto (ex.: telemóvel, saco), nas coordenadas do PNG e a rodar com o braço:
+   *  `back` fica por trás do braço (o que a mão agarra), `front` por cima (o saco pendurado). */
+  armProps?: ({ back?: React.ReactNode; front?: React.ReactNode } | undefined)[];
   style?: React.CSSProperties;
 }
 
@@ -49,6 +56,9 @@ export const CharacterPng: React.FC<CharacterPngProps & { rig: Rig; motion: Moti
   energy,
   frameOffset = 0,
   wiggle = false,
+  armBoost,
+  behind,
+  armProps,
   style,
 }) => {
   const frame = useCurrentFrame() + frameOffset;
@@ -94,6 +104,7 @@ export const CharacterPng: React.FC<CharacterPngProps & { rig: Rig; motion: Moti
             transformOrigin: "50% 100%",
           }}
         >
+          {behind}
           <Img src={staticFile(rig.base)} style={layer({ x: 0, y: 0, w: rig.width, h: rig.height })} />
 
           {/* Braços: a falar, abanam os punhos em alternância, com força nas sílabas fortes. */}
@@ -103,15 +114,22 @@ export const CharacterPng: React.FC<CharacterPngProps & { rig: Rig; motion: Moti
               ? wave * (2 + 15 * e) * (i === 0 ? 1 : -1)
               : wobble(frame + i * 90, seed + i) * 2.5; // parados, os braços descaem e voltam devagar
             return (
-              <Img
+              <div
                 key={arm.src}
-                src={staticFile(arm.src)}
                 style={{
-                  ...layer(arm),
-                  transform: `rotate(${angle}deg)`,
-                  transformOrigin: `${arm.px - arm.x}px ${arm.py - arm.y}px`,
+                  position: "absolute",
+                  left: 0,
+                  top: 0,
+                  width: rig.width,
+                  height: rig.height,
+                  transform: `rotate(${angle + (armBoost?.[i] ?? 0)}deg)`,
+                  transformOrigin: `${arm.px}px ${arm.py}px`,
                 }}
-              />
+              >
+                {armProps?.[i]?.back}
+                <Img src={staticFile(arm.src)} style={layer(arm)} />
+                {armProps?.[i]?.front}
+              </div>
             );
           })}
 

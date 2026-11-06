@@ -7,7 +7,7 @@ const SKIN_D = "#d48f6c";
 const DENIM = "#4f74a8";
 
 // Ginja: baixo e gordo, crista punk vermelha, alargadores, colete de ganga com picos,
-// t-shirt de caveira (sem marca), lata inventada BOCK MOR, punho no ar.
+// t-shirt de caveira (sem marca), lata de cerveja sem marca, punho no ar.
 export const Ginja: React.FC<CharacterProps> = ({ height, talking = false, mouth, frameOffset = 0, style }) => {
   const frame = useCurrentFrame() + frameOffset;
   const b = breathe(frame, 13, 3);
@@ -71,7 +71,7 @@ export const Ginja: React.FC<CharacterProps> = ({ height, talking = false, mouth
         <path d="M116 346 h9 v-9 a9 9 0 0 0 -9 9 M125 346 h9 v9 a9 9 0 0 1 -9 -9" fill="#222" />
         <circle cx={272} cy={300} r={9} fill="#7cb342" />
 
-        {/* braço com a lata BOCK MOR */}
+        {/* braço com a lata de cerveja sem marca */}
         <circle cx={300} cy={272} r={24} fill="#151515" />
         <path d="M296 270 Q326 330 304 372" stroke={SKIN} strokeWidth={32} fill="none" strokeLinecap="round" />
         <g transform={`translate(312 368) rotate(${can})`}>
@@ -79,8 +79,6 @@ export const Ginja: React.FC<CharacterProps> = ({ height, talking = false, mouth
           <rect x={-18} y={-38} width={36} height={7} rx={3} fill="#b98f20" />
           <rect x={-18} y={-12} width={36} height={28} fill="#1e4d2b" />
           <ellipse cx={0} cy={2} rx={15} ry={12} fill="#fff" />
-          <text y={0} textAnchor="middle" fontSize={7} fontWeight="bold" fontFamily="Arial" fill="#1e4d2b">BOCK</text>
-          <text y={8} textAnchor="middle" fontSize={7} fontWeight="bold" fontFamily="Arial" fill="#1e4d2b">MOR</text>
         </g>
         <circle cx={300} cy={378} r={17} fill={SKIN} />
 
