@@ -6,7 +6,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. `approved: false`. Nada publicado.
 - **Arquivado:** "A Manifestação do Ginja" (piloto da cozinha), fora da fila.
 - **Vozes oficiais:** Zé Qwen v1 · Tia Zé H1 · Ginja v3 · Birra latido (provisório).
-- **Construção do estúdio:** fases 1–5 concluídas; **a seguir: fase 6 (bases de dados no Notion)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
+- **Construção do estúdio:** fases 1–6 concluídas; **a seguir: fase 7 (QC automático e exportações)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
 
 ## Pendentes do João
 - Aprovar a v6 (119,8 s) ou voltar à v4 (136,5 s).
@@ -23,7 +23,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 | 3 Skills, agentes, templates | concluída |
 | 4 Hooks e memória | concluída nos testes; confirmar numa sessão nova |
 | 5 GitHub (media fora do Git, backups) | concluída (backup 07/11: 578 ficheiros verificados) |
-| 6 Notion (bases de dados) | por fazer |
+| 6 Notion (bases de dados) | concluída (8 bases, 66 registos) |
 | 7 Produção (QC automático, exportações) | por fazer |
 | 8 Redes sociais (metadados, calendário, aprovação por plataforma) | por fazer |
 | 9 Testes de integração | por fazer |
