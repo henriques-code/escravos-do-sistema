@@ -89,3 +89,16 @@ Frase de cada pose: `Pose: <descrição>. Roupa: <roupa oficial>.`
 1. Recorta o fundo verde, corrige a escala (Tia 100 %, Zé e Ginja ~80 %, Birra ~35 %) e verifica as marcas.
 2. Mede a boca e os olhos de cada pose para o lip sync e o piscar.
 3. Liga cada fala a uma pose e a um tipo de plano (Fase B).
+
+## Estado a 07/11/2026 (folhas recebidas)
+Folhas em `content/personagens/referencias/poses-v2/` (fora do Git, com backup): `folha-ginja-ze.png`, `folha-birra-tia.png` e `folha-tia-v2.webp`. Recortadas com `python tools/poses_v2.py <folha>`, que cria uma prova numerada em `recortes/`.
+
+| Personagem | Poses prontas em `public/personagens/<id>/poses/` | Notas |
+|---|---|---|
+| Zé Manel | aponta, bracos-cruzados, de-costas, mao-no-queixo, maos-na-cintura, maos-no-ar, punhos-no-ar, sentado-banco, sofa-comando | riscas dos ténis pintadas com `tools/tenis_poses.py`; originais em `referencias/poses-v2/originais-ze/`. Fica um traço muito leve, invisível ao tamanho do vídeo |
+| Ginja | a-rir-no-chao, aborrecido, aponta-grita, bracos-cruzados, de-costas, deitado, punhos-no-ar, rock | `lata` e `a-beber` estão de parte em `ginja/poses-por-corrigir/`: a pintura automática da lata não ficou limpa. Pedir de novo com lata creme lisa, ou usar a lata do `base.png` |
+| Birra | a-acenar, a-cocar, a-correr, a-rosnar, barriga-para-ar, contente, de-costas, deitado-curioso, sentado-feliz | sem correções |
+| Tia Zé | só a folha v2 (avental roxo): maos-na-cintura, bracos-cruzados, aponta-grita, a-pensar, a-rir, colher-de-pau, chocada, beijinho, sentada-aborrecida, a-festejar, compras e 5 caras | a folha antiga (avental vermelho com águia e cigarros) **não é usada** |
+
+**Ainda não feito:** acertar a escala entre personagens, medir boca e olhos de cada pose (lip sync e piscar) e ligar as poses às falas.
+**Atenção à continuidade:** a Tia v2 é um pouco diferente da imagem oficial (vestido sem mangas, chinelos roxos). Para não misturar, no ep01 v7 a Tia usa só poses v2. As poses da Tia em cima (bracos-cruzados, aponta-grita, a-pensar, a-rir) estão cortadas pelos joelhos e só servem para planos médios e grandes planos. Resolução: cerca de 250 a 400 px de altura, exceto a Tia `maos-na-cintura` (777 px). Chega para planos gerais e médios; para grandes planos convém pedir imagens soltas.
