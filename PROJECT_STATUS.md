@@ -23,7 +23,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 | 3 Skills, agentes, templates | concluída |
 | 4 Hooks e memória | concluída nos testes; confirmar numa sessão nova |
 | 5 GitHub (media fora do Git, backups) | concluída (backup 07/11: 578 ficheiros verificados) |
-| 6 Notion (bases de dados) | concluída (8 bases, 66 registos) |
+| 6 Notion (bases de dados) | concluída (8 bases, 66 registos com a decisão 17) |
 | 7 Produção (QC automático, exportações) | por fazer |
 | 8 Redes sociais (metadados, calendário, aprovação por plataforma) | por fazer |
 | 9 Testes de integração | por fazer |
