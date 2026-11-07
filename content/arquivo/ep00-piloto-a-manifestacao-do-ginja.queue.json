@@ -1,0 +1,206 @@
+{
+  "id": "ep01-a-manifestacao-do-ginja",
+  "approved": false,
+  "title": "A Manifestação do Ginja | Escravos do Sistema",
+  "description": "O Ginja tem uma desculpa infalível para não ir trabalhar. A Tia Zé não vai na conversa.",
+  "tags": [
+    "escravosdosistema",
+    "casacriativa",
+    "humor",
+    "portugal"
+  ],
+  "platforms": [
+    "youtube"
+  ],
+  "props": {
+    "title": "Escravos do Sistema",
+    "subtitle": "A Manifestação do Ginja",
+    "backgroundColor": "#0b1d3a",
+    "accentColor": "#00c2ff",
+    "background": "kitchen",
+    "scenes": [
+      {
+        "id": "01-ze",
+        "start": 0,
+        "end": 6.97,
+        "speaker": "ze",
+        "direction": "Voz grave, rabugento",
+        "text": "Ó Ginja! Já são onze da manhã e tu ainda estás colado a essa cadeira a beber cerveja? Vai trabalhar, malandro!",
+        "audio": "audio/ep01/01-ze.wav",
+        "lipsync": "0121112222111111111111110000000001121111122222211110002100022111111110001111111111111111122002222221111111111111111122000111111111112221111111111000000000000111111111111221111002212222111111111111111",
+        "moves": [
+          {
+            "who": "ze",
+            "x": 100,
+            "at": 0.3,
+            "duration": 0.9
+          }
+        ],
+        "gestures": [
+          {
+            "who": "ze",
+            "type": "point",
+            "dir": 1,
+            "at": 6.37,
+            "duration": 1.59
+          }
+        ]
+      },
+      {
+        "id": "02-ginja",
+        "start": 6.97,
+        "end": 15.13,
+        "speaker": "ginja",
+        "direction": "Ginga descontraída",
+        "text": "Yá, tudo bem, tio Zé... Calma, pá. Hoje não dá para ir trabalhar, yá? Há uma manifestação nacional... muito importante para o país, yá?",
+        "audio": "audio/ep01/02-ginja.wav",
+        "lipsync": "0112222222222111111222222222222211111111111111122222222001110000022222222211000001221111112200222222222222211222222222222222221111111111110000000001100220001111122111122111111222221111111111112222000222111111111111111112222222222222000",
+        "gestures": [
+          {
+            "who": "ginja",
+            "type": "leanBack",
+            "at": 0.24,
+            "duration": 7.31
+          },
+          {
+            "who": "ginja",
+            "type": "shrug",
+            "at": 4.06
+          },
+          {
+            "who": "ginja",
+            "type": "shrug",
+            "at": 7.48
+          },
+          {
+            "who": "ze",
+            "type": "headShake",
+            "at": 4.88,
+            "duration": 1.14
+          }
+        ],
+        "cutaway": {
+          "place": "acampada",
+          "from": 4.75
+        }
+      },
+      {
+        "id": "03-tia",
+        "start": 15.13,
+        "end": 20.63,
+        "speaker": "tia",
+        "direction": "Voz muito alta, sabichona",
+        "text": "Manifestação o teu avô! Tu queres é palhaçada e cerveja de borla! Vai mas é ver se eu estou na esquina, calaceiro!",
+        "audio": "audio/ep01/03-tia.wav",
+        "lipsync": "01111111111220000111222211110000012222222211110001121111222211111111111111111002222222221100000011002211222211111112222111111220000000022222112211111111110",
+        "moves": [
+          {
+            "who": "ze",
+            "x": -200,
+            "at": 0.06,
+            "duration": 0.57
+          },
+          {
+            "who": "tia",
+            "x": 300,
+            "at": 0.13,
+            "duration": 0.89
+          }
+        ],
+        "gestures": [
+          {
+            "who": "ginja",
+            "type": "slump",
+            "at": 0.38,
+            "duration": 4.63
+          },
+          {
+            "who": "tia",
+            "type": "leanIn",
+            "dir": 1,
+            "at": 1.27,
+            "duration": 2.85
+          },
+          {
+            "who": "tia",
+            "type": "stomp",
+            "at": 4.69
+          }
+        ]
+      },
+      {
+        "id": "04-ginja",
+        "start": 20.63,
+        "end": 25.33,
+        "speaker": "ginja",
+        "direction": "Arrastado, preguiçoso",
+        "text": "Yá... já, já vou... mas primeiro temos de lutar pelos nossos direitos, yá tudo bem?",
+        "audio": "audio/ep01/04-ginja.wav",
+        "lipsync": "01222221122222111111111111112211111221111001111001111100011110022221100011111001111111122211111111220000112211112222222221111111100",
+        "gestures": [
+          {
+            "who": "ginja",
+            "type": "shrug",
+            "at": 0.28
+          },
+          {
+            "who": "ginja",
+            "type": "leanIn",
+            "dir": -1,
+            "at": 1.86,
+            "duration": 2.04
+          },
+          {
+            "who": "tia",
+            "type": "headShake",
+            "at": 2.79,
+            "duration": 1.11
+          }
+        ]
+      },
+      {
+        "id": "06-ginja",
+        "start": 25.33,
+        "end": 29.66,
+        "speaker": "ginja",
+        "direction": "Abre mais uma lata de cerveja (Tshhh!) e responde, arrastado",
+        "text": "Yá... amanhã sem falta, yá?",
+        "action": "canOpen",
+        "audio": "audio/ep01/06-ginja.wav",
+        "lipsync": "00000000000000000000000000000112211112222221111111112222111111111111222221111111100",
+        "moves": [
+          {
+            "who": "tia",
+            "x": 0,
+            "at": 2.19,
+            "duration": 1.09
+          },
+          {
+            "who": "ze",
+            "x": 0,
+            "at": 2.19,
+            "duration": 0.84
+          }
+        ],
+        "gestures": [
+          {
+            "who": "ginja",
+            "type": "leanBack",
+            "at": 1.01,
+            "duration": 2.94
+          },
+          {
+            "who": "ze",
+            "type": "headShake",
+            "at": 2.52,
+            "duration": 1.01
+          }
+        ]
+      }
+    ]
+  },
+  "arquivado": {
+    "data": "2026-11-07",
+    "motivo": "Piloto na cozinha com vozes provisórias (não oficiais). Substituído pelo ep01-acampados-por-uma-casa. Não publicar."
+  }
+}

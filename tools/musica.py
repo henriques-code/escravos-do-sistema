@@ -123,6 +123,25 @@ def add(track: np.ndarray, sound: np.ndarray, at: float, gain: float = 1.0) -> N
     track[i:j] += sound[: j - i] * gain
 
 
+def laugh(seed: int = 3) -> np.ndarray:
+    """Risada sintetizada (vozes de "ha-ha-ha" com vogal /a/): 3 vozes sobrepostas, sem direitos de terceiros."""
+    r = np.random.default_rng(seed)
+    out = np.zeros(int(2.4 * SR))
+    for f0, shift, vol in [(180, 0.0, 1.0), (240, 0.07, 0.8), (140, 0.13, 0.7)]:
+        for k in range(6):
+            at = max(0.0, shift + k * 0.27 + r.uniform(-0.015, 0.015))
+            n = int(0.17 * SR)
+            tt = np.arange(n) / SR
+            f = f0 * (1.12 - 0.05 * k) * (1 + 0.04 * np.sin(2 * np.pi * 6 * tt))
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            src = sum(np.sin(h * ph) / h for h in range(1, 18))
+            vowel = sum(np.sin(h * ph) / h * np.exp(-((h * f0 - c) / 250) ** 2) for h in range(1, 18) for c in (800, 1250)) * 3
+            sig = (src * 0.4 + vowel + r.normal(0, 0.05, n)) * np.sin(np.pi * tt / tt[-1]) ** 1.5
+            i = int(at * SR)
+            out[i:i + n] += sig * vol * (1 - 0.1 * k)
+    return out / (np.abs(out).max() + 1e-9)
+
+
 def compose(total: float, night: float, end_card: float) -> np.ndarray:
     track = np.zeros(int(total * SR) + SR)
     bar = 0
@@ -171,6 +190,7 @@ def compose(total: float, night: float, end_card: float) -> np.ndarray:
         hit = sum(pluck(hz(m), dur + 0.3, damp=0.998, bright=0.8) for m in notes) / len(notes) * env(int((dur + 0.3) * SR), 0.002, 0.3)
         add(track, hit, at, 0.9)
         add(track, kick(), at, 0.6)
+    add(track, laugh(), end_card + 2.0, 0.55)  # risada depois da frase do cartão
     fade = int(0.8 * SR)
     track[int(total * SR) - fade:int(total * SR)] *= np.linspace(1, 0, fade)
     return track[: int(total * SR)]

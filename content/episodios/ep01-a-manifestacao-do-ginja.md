@@ -1,5 +1,7 @@
 # Episódio 1 — A Manifestação do Ginja
 
+> **ARQUIVADO (07/11/2026) — NÃO É O EP01 OFICIAL.** Piloto na cozinha, com vozes provisórias (não são as oficiais). O João escolheu como ep01 o [Acampados por uma Casa](ep01-acampados-por-uma-casa.md). Saiu da fila de publicação: a cópia está em `content/arquivo/ep00-piloto-a-manifestacao-do-ginja.queue.json`. O áudio antigo (`public/audio/ep01/`) e o render (`out/ep01-a-manifestacao-do-ginja.mp4`) ficam guardados, mas não se usam.
+
 Série: Escravos do Sistema (Casa Criativa) · 45 s · 1080×1920 · cozinha tradicional portuguesa
 
 Fonte para o vídeo: `content/queue.json` (id `ep01-a-manifestacao-do-ginja`). Este ficheiro é só a versão de leitura.

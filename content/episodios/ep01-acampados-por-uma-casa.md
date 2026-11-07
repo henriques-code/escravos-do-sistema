@@ -1,5 +1,11 @@
 # Ep. 01 — Acampados por uma Casa
 
+> **EP01 OFICIAL** (escolha do João). Estado a 07/11/2026: versão **v6**, **119,8 s** (119,787 s), 1080×1920, 30 fps, em `out/ep01-acampados-por-uma-casa.mp4` (cópia: `out/ep01-acampados/ep01-acampados-v6.mp4` e `-v6-telemovel.mp4`). `approved: false`: nada publicado.
+> - Vozes oficiais: Zé = Qwen v1, Tia Zé = H1 híbrida, Ginja = v3 híbrido (as três escolhidas pelo João; ver `content/vozes.json`). Birra = latido sintetizado (provisório).
+> - Corte para 120 s (07/11): saíram as falas 07-ze, 20-ze, 21-ginja, 22-ze, 23-birra e 35-tia (fila anterior em `backups/2026-11-07/queue.antes-corte120.json`). Os seis WAV ficam em `public/audio/ep01-acampados/` sem uso. Fica por confirmar se o João aprova a v6.
+> - Música: `tools/musica.py` com risada sintetizada depois do cartão final.
+> - O texto abaixo descreve a v4 (136,5 s). Os números de duração e o "candidato" do Ginja já não estão atualizados.
+
 Guião do João (06/11/2026), que substitui "A Manifestação do Ginja" como ep01.
 Local: acampada pela habitação numa praça de Lisboa (cenário "Acampada" do Rossio).
 Fila: `content/queue.json`, id `ep01-acampados-por-uma-casa`, `"approved": false`.
