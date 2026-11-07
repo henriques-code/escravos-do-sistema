@@ -6,7 +6,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. sem aprovações (`approvals: {}`). Nada publicado. Textos de publicação prontos (`content/publicacao/`).
 - **Arquivado:** "A Manifestação do Ginja" (piloto da cozinha), fora da fila.
 - **Vozes oficiais:** Zé Qwen v1 · Tia Zé H1 · Ginja v3 · Birra latido (provisório).
-- **Construção do estúdio:** fases 1–9 concluídas; **a seguir: fase 10 (documentação e relatório final)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
+- **Construção do estúdio:** **as 10 fases estão concluídas** (relatório final: `relatorios/2026-11-07-relatorio-final.md`). A seguir: resolver os pendentes do ep01 e publicar o 1.º episódio no YouTube.
 
 ## Pendentes do João
 - **Ep01 não pode ser publicado assim:** os ténis do Zé têm três riscas brancas (parecem de marca). Precisa de imagem nova ou de pintar os ténis.
@@ -25,13 +25,13 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 | 1 Auditoria | concluída |
 | 2 Arquitetura | concluída |
 | 3 Skills, agentes, templates | concluída |
-| 4 Hooks e memória | concluída nos testes; confirmar numa sessão nova |
+| 4 Hooks e memória | concluída; UserPromptSubmit e Stop vistos a funcionar; SessionStart e SessionEnd por confirmar numa sessão nova |
 | 5 GitHub (media fora do Git, backups) | concluída (backup 07/11: 578 ficheiros verificados) |
 | 6 Notion (bases de dados) | concluída (8 bases, 66 registos com a decisão 17) |
 | 7 Produção (QC automático, exportações) | concluída (QC do ep01: NÃO PASSA, ver relatorios/2026-11-07-qc-ep01.md) |
 | 8 Redes sociais (metadados, calendário, aprovação por plataforma) | concluída (ver docs/guias/publicacao-plataformas.md) |
 | 9 Testes de integração | concluída (9/9, relatorios/2026-11-07-testes-integracao.md) |
-| 10 Operação e relatório final | por fazer |
+| 10 Operação e relatório final | concluída |
 
 ## Onde está o resto
 Episódios e vozes: `content/episodios/README.md` · Decisões: `docs/decisions/decisoes.md` · Notion: "Animação para Redes Sociais" › "Escravos do Sistema"
