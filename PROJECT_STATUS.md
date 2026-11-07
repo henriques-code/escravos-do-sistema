@@ -17,7 +17,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - Formato da série: episódios de cerca de 2 min mais shorts, ou 30–40 s?
 - Remover em claude.ai os conectores e plugins da lista `docs/guias/limpeza-conectores-claude-ai.md`.
 - Ligar o YouTube, o TikTok e o Instagram ao Buffer.
-- Backup fora do PC: escolhida a **pen**. Ligar a pen e correr `npm run backup` e depois `npm run backup:pen -- <letra>:` (guia em `docs/guias/backup-e-recuperacao.md`).
+- ~~Backup fora do PC~~ **feito a 07/11:** primeira cópia na pen (D:\EscravosDoSistema-backup, 597 ficheiros verificados por SHA-256). Repetir uma vez por semana e depois de cada episódio: `npm run backup` e `npm run backup:pen -- D:`.
 
 ## Próximas fases
 | Fase | Estado |
