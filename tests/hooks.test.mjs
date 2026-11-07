@@ -29,7 +29,7 @@ g("push", "-q", "-u", "origin", "main");
 function run(hook, input = {}, extraEnv = {}) {
   return execFileSync("node", [path.join(HOOKS, hook)], {
     input: JSON.stringify(input),
-    env: { ...gitEnv, STUDIO_ROOT: repo, STUDIO_MEMORY_DIR: mem, ...extraEnv },
+    env: { ...gitEnv, STUDIO_ROOT: repo, STUDIO_MEMORY_DIR: mem, STUDIO_BACKUP_DIR: path.join(tmp, "sem-backup"), ...extraEnv },
     encoding: "utf8",
   });
 }
@@ -73,6 +73,7 @@ test("SessionStart: mostra o estado, as alterações por commitar e a fila do No
   assert.doesNotMatch(out, /## Outra/);
   assert.match(out, /1 ficheiro\(s\) por commitar/);
   assert.match(out, /1 atualização\(ões\) por enviar/);
+  assert.match(out, /Ainda não há backup local/);
 });
 
 test("UserPromptSubmit: pedido de publicação traz o lembrete; pedido neutro não escreve nada", () => {

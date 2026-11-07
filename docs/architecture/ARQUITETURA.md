@@ -54,7 +54,7 @@ Correspondência com a estrutura pedida: `assets/*` → `public/` e `content/per
 
 **Media fora do Git:** `git rm -r --cached public/audio` (os ficheiros ficam no disco; o histórico **não** é reescrito) e `public/audio/` passa ao `.gitignore`. As imagens das personagens e cenários (≤ 3 MB cada) ficam no Git, porque são referências aprovadas e pequenas.
 
-**Backup:** `.claude/scripts/backup.ps1` copia (sem `/MIR`, nunca apaga) `public/`, `content/`, `out/*/final` e `.claude/` para `C:\Users\Joaop\Backups\EscravosDoSistema\<data>`, com um manifesto SHA-256 para verificar a integridade. Exclui `.env`. O destino externo (disco USB, Google Drive ou Dropbox, já ligados como conectores) é uma decisão do João.
+**Backup (feito na F5):** `.claude/scripts/backup.mjs` (`npm run backup`), incremental, nunca apaga e guarda as versões antigas. Protege o projeto, os renders oficiais, o laboratório de vozes e os documentos da série em `C:\Users\Joaop\Backups\EscravosDoSistema\`, com manifesto SHA-256 (`npm run backup:verify`). Guia: `docs/guias/backup-e-recuperacao.md`. Exclui `.env`. O destino externo (disco USB, Google Drive ou Dropbox, já ligados como conectores) é uma decisão do João.
 
 ## 3. Skills (consolidação: 9 no total)
 

@@ -9,7 +9,9 @@
     "publish:dry": "tsx src/publish.ts --dry-run",
     "schedule": "tsx src/scheduler.ts",
     "typecheck": "tsc",
-    "test": "node --test tests/hooks.test.mjs"
+    "test": "node --test tests/hooks.test.mjs tests/backup.test.mjs",
+    "backup": "node .claude/scripts/backup.mjs",
+    "backup:verify": "node .claude/scripts/backup.mjs verify"
   },
   "keywords": [],
   "author": "",

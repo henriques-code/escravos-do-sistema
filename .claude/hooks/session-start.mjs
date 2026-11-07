@@ -42,6 +42,16 @@ try {
     );
   }
 
+  // backup: avisar se nunca foi feito ou se tem mais de 3 dias
+  const bdir = path.join(process.env.STUDIO_BACKUP_DIR ?? "C:/Users/Joaop/Backups/EscravosDoSistema", "manifestos");
+  const manifests = fs.existsSync(bdir) ? fs.readdirSync(bdir).filter((f) => f.endsWith(".json")).sort() : [];
+  if (!manifests.length) out.push("\n## Backup", "Ainda não há backup local. Fazer: `npm run backup`.");
+  else {
+    const last = manifests.at(-1).slice(0, 10);
+    const days = Math.floor((Date.now() - Date.parse(last)) / 86_400_000);
+    if (days > 3) out.push("\n## Backup", `Último backup a ${last} (há ${days} dias). Fazer: \`npm run backup\` e \`npm run backup:verify\`.`);
+  }
+
   const st = readJson(stateFile(), {});
   if (st.ultimaSincronizacao) {
     const s = st.ultimaSincronizacao;

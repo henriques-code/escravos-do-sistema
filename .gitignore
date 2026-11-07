@@ -7,3 +7,9 @@ build/
 # estado local do estúdio (hooks)
 .claude/memory/
 .claude/settings.local.json
+
+# media fora do Git (decisão D-2026-11-07-3): ficam no disco e no backup (npm run backup)
+public/audio/
+content/canal/*.png
+content/canal/*.webp
+content/personagens/referencias/

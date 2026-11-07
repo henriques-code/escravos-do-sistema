@@ -6,13 +6,14 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. `approved: false`. Nada publicado.
 - **Arquivado:** "A Manifestação do Ginja" (piloto da cozinha), fora da fila.
 - **Vozes oficiais:** Zé Qwen v1 · Tia Zé H1 · Ginja v3 · Birra latido (provisório).
-- **Construção do estúdio:** fases 1–4 concluídas; **a seguir: fase 5 (GitHub: media fora do Git e backups)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
+- **Construção do estúdio:** fases 1–5 concluídas; **a seguir: fase 6 (bases de dados no Notion)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
 
 ## Pendentes do João
 - Aprovar a v6 (119,8 s) ou voltar à v4 (136,5 s).
 - Formato da série: episódios de cerca de 2 min mais shorts, ou 30–40 s?
 - Remover em claude.ai os conectores e plugins da lista `docs/guias/limpeza-conectores-claude-ai.md`.
 - Ligar o YouTube, o TikTok e o Instagram ao Buffer.
+- Escolher a cópia do backup fora do PC (disco USB, Google Drive ou Dropbox).
 
 ## Próximas fases
 | Fase | Estado |
@@ -21,7 +22,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 | 2 Arquitetura | concluída |
 | 3 Skills, agentes, templates | concluída |
 | 4 Hooks e memória | concluída nos testes; confirmar numa sessão nova |
-| 5 GitHub (media fora do Git, backups) | por fazer |
+| 5 GitHub (media fora do Git, backups) | concluída (backup 07/11: 578 ficheiros verificados) |
 | 6 Notion (bases de dados) | por fazer |
 | 7 Produção (QC automático, exportações) | por fazer |
 | 8 Redes sociais (metadados, calendário, aprovação por plataforma) | por fazer |

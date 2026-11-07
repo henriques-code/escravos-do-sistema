@@ -37,8 +37,9 @@ Fluxo no fim de cada tarefa:
 Nunca: `--force`, `reset --hard`, reescrever histórico, apagar ramos, fazer push de uma versão com o `tsc` a falhar, juntar alterações externas sem validar.
 
 ## 4. Backups e recuperação
-- Media (áudio, renders) não vão para o Git (decisão D-2026-11-07-3, aplicada na Fase 5).
-- Backup local: copiar sem apagar (nunca `/MIR`) `public/`, `content/`, `out/*/final` e `.claude/` para `C:\Users\Joaop\Backups\EscravosDoSistema\<AAAA-MM-DD>`, com um manifesto SHA-256. Excluir o `.env`. Script: `.claude/scripts/backup.ps1` (a criar na Fase 5).
+- Media (áudio, capas, referências, renders) não vão para o Git (D-2026-11-07-3, aplicada a 07/11).
+- `npm run backup`: incremental, nunca apaga, guarda as versões antigas e escreve o manifesto SHA-256 em `C:\Users\Joaop\Backups\EscravosDoSistema`. `npm run backup:verify`: integridade. `node .claude/scripts/backup.mjs restore <origem/caminho>`: restaura para uma pasta nova. Guia completo: `docs/guias/backup-e-recuperacao.md`.
+- Fazer backup depois de gerar vozes ou renders novos, e sempre que o arranque da sessão o lembrar.
 - Antes de alterar uma configuração ou um ficheiro de dados (`queue.json`, `vozes.json`, `settings.json`), copiar para `backups/<data>/` com um nome que diga o porquê.
 - **Recuperar:** código → `git log` / `git show <commit>:<ficheiro>`; dados → `backups/<data>/`; media → pasta de backup e verificar com o manifesto.
 
