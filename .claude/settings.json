@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Joaop/video-autopublisher/.claude/hooks/session-start.mjs\"", "timeout": 15 }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Joaop/video-autopublisher/.claude/hooks/user-prompt.mjs\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Joaop/video-autopublisher/.claude/hooks/stop.mjs\"", "timeout": 15 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"C:/Users/Joaop/video-autopublisher/.claude/hooks/session-end.mjs\"", "timeout": 150 }
+        ]
+      }
+    ]
+  }
+}

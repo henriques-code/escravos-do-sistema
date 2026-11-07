@@ -21,6 +21,12 @@ Na prática:
   modo privado na API, por isso sem aprovação não envia nada.
 - Nunca enfraquecer, contornar ou remover estas proteções.
 
+## Estúdio e memória
+- Ponto de entrada: skill `escravos-do-sistema-studio`. Estado atual: `PROJECT_STATUS.md`. Decisões: `docs/decisions/decisoes.md`.
+- Hooks do projeto (`.claude/settings.json`, scripts em `.claude/hooks/`): no arranque mostram o estado; em cada pedido lembram as decisões da área; no fim de cada turno guardam um checkpoint local (`.claude/memory/`, fora do Git); no fim da sessão enviam para o GitHub os commits já feitos (nunca fazem `git add`, nunca `--force`, bloqueiam com `.env`, segredos ou o typecheck a falhar).
+- Commit no fim de cada tarefa, só com os ficheiros dessa tarefa. Atualizar o `PROJECT_STATUS.md` quando o estado muda.
+- Notion: a fila local é enviada pela skill `studio-operations` (`node .claude/scripts/notion-queue.mjs list`).
+
 ## Outras regras do projeto
 - Português europeu.
 - Sem marcas reais, emblemas ou cigarros nas imagens e vídeos (a lata do Ginja é cerveja sem marca: rótulo creme liso, sem nome).

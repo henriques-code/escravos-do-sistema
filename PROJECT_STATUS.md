@@ -1,0 +1,32 @@
+# Estado do projeto — Escravos do Sistema
+
+Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora" e "Pendentes do João".
+
+## Agora
+- **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. `approved: false`. Nada publicado.
+- **Arquivado:** "A Manifestação do Ginja" (piloto da cozinha), fora da fila.
+- **Vozes oficiais:** Zé Qwen v1 · Tia Zé H1 · Ginja v3 · Birra latido (provisório).
+- **Construção do estúdio:** fases 1–4 concluídas; **a seguir: fase 5 (GitHub: media fora do Git e backups)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
+
+## Pendentes do João
+- Aprovar a v6 (119,8 s) ou voltar à v4 (136,5 s).
+- Formato da série: episódios de cerca de 2 min mais shorts, ou 30–40 s?
+- Remover em claude.ai os conectores e plugins da lista `docs/guias/limpeza-conectores-claude-ai.md`.
+- Ligar o YouTube, o TikTok e o Instagram ao Buffer.
+
+## Próximas fases
+| Fase | Estado |
+|---|---|
+| 1 Auditoria | concluída |
+| 2 Arquitetura | concluída |
+| 3 Skills, agentes, templates | concluída |
+| 4 Hooks e memória | concluída nos testes; confirmar numa sessão nova |
+| 5 GitHub (media fora do Git, backups) | por fazer |
+| 6 Notion (bases de dados) | por fazer |
+| 7 Produção (QC automático, exportações) | por fazer |
+| 8 Redes sociais (metadados, calendário, aprovação por plataforma) | por fazer |
+| 9 Testes de integração | por fazer |
+| 10 Operação e relatório final | por fazer |
+
+## Onde está o resto
+Episódios e vozes: `content/episodios/README.md` · Decisões: `docs/decisions/decisoes.md` · Notion: "Animação para Redes Sociais" › "Escravos do Sistema"

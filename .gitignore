@@ -3,3 +3,7 @@ out/
 build/
 .env
 *.log
+
+# estado local do estúdio (hooks)
+.claude/memory/
+.claude/settings.local.json

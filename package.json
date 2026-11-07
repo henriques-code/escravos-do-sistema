@@ -8,7 +8,8 @@
     "publish:queue": "tsx src/publish.ts",
     "publish:dry": "tsx src/publish.ts --dry-run",
     "schedule": "tsx src/scheduler.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test": "node --test tests/hooks.test.mjs"
   },
   "keywords": [],
   "author": "",
