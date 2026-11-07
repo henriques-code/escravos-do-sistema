@@ -11,7 +11,7 @@ const CHUNK_SIZE = 10 * 1024 * 1024;
 // TikTok Content Posting API (Direct Post). Apps não auditadas só podem publicar como SELF_ONLY.
 export async function publishToTikTok(input: PublishInput): Promise<PublishResult> {
   const privacyLevel = optionalEnv("TIKTOK_PRIVACY", "SELF_ONLY");
-  assertPublishAllowed("tiktok", input.approved, privacyLevel);
+  assertPublishAllowed("tiktok", input.approval, privacyLevel);
 
   const token = requireEnv("TIKTOK_ACCESS_TOKEN");
   const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=UTF-8" };

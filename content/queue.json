@@ -1,7 +1,6 @@
 [
   {
     "id": "ep01-acampados-por-uma-casa",
-    "approved": false,
     "title": "Acampados por uma Casa | Escravos do Sistema",
     "description": "A família acampa em Lisboa pelo direito à habitação. O Zé trouxe a televisão, montou um T3 num lugar de estacionamento e ainda quer abrir um restaurante na tenda.",
     "tags": [
@@ -587,6 +586,7 @@
         }
       ],
       "music": "audio/ep01-acampados/musica.wav"
-    }
+    },
+    "approvals": {}
   }
 ]

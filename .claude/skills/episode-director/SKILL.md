@@ -6,7 +6,7 @@ description: Transforma um guião aprovado da série "Escravos do Sistema" num e
 # Realizador de episódios
 
 Pré-requisitos: guião aprovado (skill `ptpt-comedy-writer`) e a skill `portuguese-family-bible`.
-Nunca mexer em `"approved"` (ver CLAUDE.md: só o João aprova, episódio a episódio, plataforma a plataforma).
+Nunca mexer em `"approvals"` (ver CLAUDE.md: só o João aprova, episódio a episódio, plataforma a plataforma).
 
 ## Passos
 1. **Lista de cenas**: uma cena por fala. Para cada uma: `id` (`01-ze`, `02-ginja`…), speaker, direção de voz, texto, ação (`bark2`, `canOpen` ou nenhuma), pose necessária.

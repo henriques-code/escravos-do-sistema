@@ -2,7 +2,7 @@
 
 Série: Escravos do Sistema (Casa Criativa) · duração-alvo: __ s · 1080×1920 · 30 fps
 Local / cenário: __
-Fila: `content/queue.json`, id `epNN-titulo-em-kebab`, `"approved": false`
+Fila: `content/queue.json`, id `epNN-titulo-em-kebab`, sem aprovações (`"approvals": {}`)
 Premissa (uma frase): __
 
 ## Guião

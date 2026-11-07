@@ -7,7 +7,7 @@ import type { PublishInput, PublishResult } from "./types";
 // YouTube Data API v3. Um vídeo vertical com menos de 3 minutos é tratado como Short.
 export async function publishToYouTube(input: PublishInput): Promise<PublishResult> {
   const privacyStatus = optionalEnv("YOUTUBE_PRIVACY", "private");
-  assertPublishAllowed("youtube", input.approved, privacyStatus);
+  assertPublishAllowed("youtube", input.approval, privacyStatus);
 
   const auth = new google.auth.OAuth2(
     requireEnv("YOUTUBE_CLIENT_ID"),

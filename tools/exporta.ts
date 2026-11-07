@@ -57,7 +57,7 @@ const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "for
 const manifesto = {
   episodio: id,
   criado: new Date().toISOString(),
-  aprovado: item.approved === true,
+  aprovacoes: Object.fromEntries(Object.entries(item.approvals ?? {}).map(([p, a]) => [p, (a as { ok?: boolean }).ok === true])),
   aviso: "Exportar não é publicar: publicar exige o OK do João no chat para este episódio e esta plataforma.",
   qc: qc ? { veredito: qc.veredito, data: qc.data, atual: qcAtual } : null,
   forcado: forcar && (!qc || !qcAtual || qc.veredito !== "PASSA"),
@@ -69,4 +69,4 @@ const manifesto = {
 };
 fs.writeFileSync(path.join(dir, "manifesto.json"), JSON.stringify(manifesto, null, 1));
 for (const [n, f] of Object.entries(manifesto.ficheiros)) console.log(`${n}: ${(f.tamanho / 1e6).toFixed(2)} MB`);
-console.log(`Exportado para out/${id}/final/ (aprovado: ${manifesto.aprovado ? "sim" : "não"})`);
+console.log(`Exportado para out/${id}/final/ (aprovações: ${JSON.stringify(manifesto.aprovacoes)})`);

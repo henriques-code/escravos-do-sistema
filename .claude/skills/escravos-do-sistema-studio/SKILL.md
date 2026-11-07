@@ -8,7 +8,7 @@ description: Cérebro operacional do estúdio da série de animação "Escravos 
 Esta skill é curta de propósito: diz **onde está cada coisa** e **que skill usar**. Os detalhes estão nos ficheiros indicados, para ler só quando forem precisos.
 
 ## 1. Regras que nunca mudam
-1. **Publicação:** nada vai para o YouTube, TikTok, Instagram ou Facebook de forma pública sem o OK do João no chat, **por episódio e por plataforma** (ver `CLAUDE.md`). Só depois desse OK se muda a aprovação em `content/queue.json`. Nunca enfraquecer `src/publish.ts` nem `src/publishers/guard.ts`. Testes só em `out/` (`npm run render`, `npm run publish:dry`).
+1. **Publicação:** nada vai para o YouTube, TikTok, Instagram ou Facebook de forma pública sem o OK do João no chat, **por episódio e por plataforma** (ver `CLAUDE.md`). Só depois desse OK se regista `approvals.<plataforma>` (ok, data, citação) em `content/queue.json`. Nunca enfraquecer `src/publish.ts` nem `src/publishers/guard.ts`. Testes só em `out/` (`npm run render`, `npm run publish:dry`).
 2. **Português europeu** em tudo (respostas, código, comentários, ecrã). Nada de PT-BR.
 3. **Sem marcas reais, emblemas ou cigarros.** A lata do Ginja é cerveja sem marca (rótulo creme liso).
 4. **Grátis e local.** Serviços pagos (ElevenLabs, HF PRO, Higgsfield, OpusClip…) só com OK do João.
@@ -30,7 +30,7 @@ Esta skill é curta de propósito: diz **onde está cada coisa** e **que skill u
 | Estado editorial no Notion | página "Animação para Redes Sociais" › "Escravos do Sistema" (ver `references/notion.md`) |
 | Código | GitHub `henriques-code/escravos-do-sistema` (privado) |
 
-Hoje: o ep01 oficial é **"Acampados por uma Casa"** (v6, 119,8 s, `approved: false`). "A Manifestação do Ginja" está arquivado. Confirmar sempre no ficheiro, porque isto muda.
+Hoje: o ep01 oficial é **"Acampados por uma Casa"** (v6, 119,8 s, sem aprovações). "A Manifestação do Ginja" está arquivado. Confirmar sempre no ficheiro, porque isto muda.
 
 ## 3. Que skill usar
 | Etapa | Skill |

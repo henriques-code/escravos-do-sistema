@@ -8,7 +8,7 @@
 
 Guião do João (06/11/2026), que substitui "A Manifestação do Ginja" como ep01.
 Local: acampada pela habitação numa praça de Lisboa (cenário "Acampada" do Rossio).
-Fila: `content/queue.json`, id `ep01-acampados-por-uma-casa`, `"approved": false`.
+Fila: `content/queue.json`, id `ep01-acampados-por-uma-casa`, sem aprovações (`"approvals": {}`).
 Vozes (06/11, v4): as três oficiais/candidatas, todas sem eco (WPE, `tts-lab/tira_eco.py --wpe`) e ao mesmo volume:
 - Zé: Qwen v1 clonado (`ze_episodio.py` + `corta_falas.py`), a 1,6×.
 - Tia Zé: H1 escolhida (`hibrido_episodio.py ... tia refs/tia-qwen-v8-wpe.wav`), a 1,15×.

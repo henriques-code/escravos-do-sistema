@@ -3,10 +3,10 @@
 Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora" e "Pendentes do João".
 
 ## Agora
-- **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. `approved: false`. Nada publicado.
+- **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. sem aprovações (`approvals: {}`). Nada publicado. Textos de publicação prontos (`content/publicacao/`).
 - **Arquivado:** "A Manifestação do Ginja" (piloto da cozinha), fora da fila.
 - **Vozes oficiais:** Zé Qwen v1 · Tia Zé H1 · Ginja v3 · Birra latido (provisório).
-- **Construção do estúdio:** fases 1–7 concluídas; **a seguir: fase 8 (metadados, calendário e aprovação por plataforma)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
+- **Construção do estúdio:** fases 1–8 concluídas; **a seguir: fase 9 (testes de integração)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
 
 ## Pendentes do João
 - **Ep01 não pode ser publicado assim:** os ténis do Zé têm três riscas brancas (parecem de marca). Precisa de imagem nova ou de pintar os ténis.
@@ -29,7 +29,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 | 5 GitHub (media fora do Git, backups) | concluída (backup 07/11: 578 ficheiros verificados) |
 | 6 Notion (bases de dados) | concluída (8 bases, 66 registos com a decisão 17) |
 | 7 Produção (QC automático, exportações) | concluída (QC do ep01: NÃO PASSA, ver relatorios/2026-11-07-qc-ep01.md) |
-| 8 Redes sociais (metadados, calendário, aprovação por plataforma) | por fazer |
+| 8 Redes sociais (metadados, calendário, aprovação por plataforma) | concluída (ver docs/guias/publicacao-plataformas.md) |
 | 9 Testes de integração | por fazer |
 | 10 Operação e relatório final | por fazer |
 

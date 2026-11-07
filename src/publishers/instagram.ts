@@ -7,7 +7,7 @@ import type { PublishInput, PublishResult } from "./types";
 // Instagram Graph API (conta Business/Creator ligada a uma Página do Facebook).
 // Usa upload resumível, por isso o vídeo não precisa de estar num URL público.
 export async function publishToInstagram(input: PublishInput): Promise<PublishResult> {
-  assertPublishAllowed("instagram", input.approved);
+  assertPublishAllowed("instagram", input.approval);
 
   const token = requireEnv("INSTAGRAM_ACCESS_TOKEN");
   const userId = requireEnv("INSTAGRAM_USER_ID");
