@@ -2,7 +2,7 @@
 
 Rascunho preparado com a skill `social-publisher` a 07/11/2026. **Nada é publicado sem o OK do João no chat para este episódio e esta plataforma.**
 
-**Estado: BLOQUEADO.** O QC de 07/11 deu NÃO PASSA (`relatorios/2026-11-07-qc-ep01.md`): os ténis do Zé parecem de marca, o volume está a −15,9 LUFS e a fala 08-tia está por ouvir. O cartão final está por confirmar. Os textos abaixo podem ser revistos já, mas só se publica depois de um QC que passe e de uma nova exportação.
+**Estado: BLOQUEADO.** O QC de 07/11 deu NÃO PASSA (`relatorios/2026-11-07-qc-ep01.md`; os ténis do Zé já foram pintados de azul no render novo): o volume está a −15,9 LUFS e a fala 08-tia está por ouvir. O cartão final está por confirmar. Os textos abaixo podem ser revistos já, mas só se publica depois de um QC que passe e de uma nova exportação.
 
 Na fila (`content/queue.json`) só está o **YouTube**. Juntar outras plataformas é decisão do João.
 

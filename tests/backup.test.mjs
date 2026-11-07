@@ -76,4 +76,12 @@ test("restore copia para uma pasta nova e recusa escrever por cima", () => {
   assert.match(r.out, /não se escreve por cima/);
 });
 
+test("pen: copia o backup para outra pasta e verifica lá; à 2.ª vez não copia nada", () => {
+  const penDir = path.join(tmp, "PEN");
+  fs.mkdirSync(penDir);
+  assert.match(run("pen", penDir).out, /OK: \d+ ficheiro\(s\) copiados; 2 ficheiros íntegros na pen/);
+  assert.match(run("pen", penDir).out, /OK: 0 ficheiro\(s\) copiados/);
+  assert.equal(run("pen", path.join(tmp, "nao-existe")).code, 1);
+});
+
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));

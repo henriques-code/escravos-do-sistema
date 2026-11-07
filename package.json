@@ -14,7 +14,8 @@
     "backup:verify": "node .claude/scripts/backup.mjs verify",
     "qc": "tsx tools/qc.ts",
     "exporta": "tsx tools/exporta.ts",
-    "test:integracao": "tsx tests/integracao.ts"
+    "test:integracao": "tsx tests/integracao.ts",
+    "backup:pen": "node .claude/scripts/backup.mjs pen"
   },
   "keywords": [],
   "author": "",

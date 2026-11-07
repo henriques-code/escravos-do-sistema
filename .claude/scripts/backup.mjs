@@ -166,8 +166,60 @@ function restore(rel, target) {
   console.log(`restaurado para ${to}`);
 }
 
+/**
+ * Cópia do backup para fora do PC (pen ou disco externo): copia atual/, versoes/ e manifestos/ para
+ * <unidade>/EscravosDoSistema-backup, só o que falta ou mudou, e depois verifica o SHA-256 de tudo NA PEN.
+ * Nunca apaga nada na pen.
+ */
+function pen(unidade) {
+  if (!unidade) {
+    console.log("Uso: pen <unidade>   ex.: pen E:");
+    process.exitCode = 1;
+    return;
+  }
+  const raiz = /^[A-Za-z]:?$/.test(unidade) ? `${unidade.replace(":", "")}:/` : unidade;
+  if (!fs.existsSync(raiz)) {
+    console.log(`A unidade ${unidade} não existe. A pen está ligada?`);
+    process.exitCode = 1;
+    return;
+  }
+  const m = lastManifest();
+  if (!m) {
+    console.log("Ainda não há backup local: correr primeiro npm run backup.");
+    process.exitCode = 1;
+    return;
+  }
+  const alvo = path.join(raiz, "EscravosDoSistema-backup");
+  let copiados = 0;
+  const copiar = (rel) => {
+    const de = path.join(DEST, rel);
+    const para = path.join(alvo, rel);
+    if (fs.existsSync(para) && fs.statSync(para).size === fs.statSync(de).size && sha256(para) === sha256(de)) return;
+    fs.mkdirSync(path.dirname(para), { recursive: true });
+    fs.copyFileSync(de, para);
+    copiados++;
+  };
+  const percorrer = (sub) => {
+    const base = path.join(DEST, sub);
+    if (!fs.existsSync(base)) return;
+    for (const rel of walk(base, base)) copiar(path.join(sub, rel));
+  };
+  percorrer("atual");
+  percorrer("versoes");
+  percorrer("manifestos");
+  const problemas = Object.entries(m.ficheiros).filter(([k, v]) => {
+    const f = path.join(alvo, "atual", k);
+    return !fs.existsSync(f) || sha256(f) !== v.sha256;
+  });
+  if (problemas.length) {
+    console.log(`FALHOU na pen: ${problemas.length} ficheiro(s) em falta ou diferentes, por exemplo ${problemas[0][0]}`);
+    process.exitCode = 1;
+  } else console.log(`OK: ${copiados} ficheiro(s) copiados; ${Object.keys(m.ficheiros).length} ficheiros íntegros na pen (${alvo}, manifesto ${m.nome})`);
+}
+
 const [cmd, a, b] = process.argv.slice(2);
 if (!cmd) backup();
 else if (cmd === "verify") verify();
 else if (cmd === "restore") restore(a, b);
-else console.log("Uso: (sem argumentos) | verify | restore <origem/caminho> [destino]");
+else if (cmd === "pen") pen(a);
+else console.log("Uso: (sem argumentos) | verify | restore <origem/caminho> [destino] | pen <unidade>");

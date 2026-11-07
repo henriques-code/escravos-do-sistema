@@ -9,7 +9,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - **Construção do estúdio:** **as 10 fases estão concluídas** (relatório final: `relatorios/2026-11-07-relatorio-final.md`). A seguir: resolver os pendentes do ep01 e publicar o 1.º episódio no YouTube.
 
 ## Pendentes do João
-- **Ep01 não pode ser publicado assim:** os ténis do Zé têm três riscas brancas (parecem de marca). Precisa de imagem nova ou de pintar os ténis.
+- ~~Ténis do Zé com três riscas brancas~~ **resolvido a 07/11:** riscas pintadas de azul na imagem base (`tools/tenis_ze.py`, original em `base.antes-tenis.png`); render novo da v6 sem riscas. O QC continua a não passar só pelo volume e pela fala 08-tia.
 - Ouvir a fala 08-tia (o Whisper ouviu "tu não sabe se que era") e as 30, 37 e 41.
 - Volume do ep01: −15,9 LUFS (alvo −14). Acertar na exportação ou na mistura?
 - Cartão final: o vídeo diz "AUTORIZAÇÃO"; o guião dizia "LOCALIZAÇÃO". Qual fica?
@@ -17,7 +17,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - Formato da série: episódios de cerca de 2 min mais shorts, ou 30–40 s?
 - Remover em claude.ai os conectores e plugins da lista `docs/guias/limpeza-conectores-claude-ai.md`.
 - Ligar o YouTube, o TikTok e o Instagram ao Buffer.
-- Escolher a cópia do backup fora do PC (disco USB, Google Drive ou Dropbox).
+- Backup fora do PC: escolhida a **pen**. Ligar a pen e correr `npm run backup` e depois `npm run backup:pen -- <letra>:` (guia em `docs/guias/backup-e-recuperacao.md`).
 
 ## Próximas fases
 | Fase | Estado |

@@ -37,5 +37,10 @@ O arranque de cada sessão avisa se o último backup tem mais de 3 dias.
 - **O áudio num PC novo:** clonar o repositório, `npm install`, depois `restore projeto/public/audio` e copiar a pasta para `public/audio`.
 - **Uma versão anterior de um media:** procurar em `Backups\EscravosDoSistema\versoes\<data>\`.
 
-## Por fazer (decisão do João)
-- Cópia **fora do PC**: disco USB, Google Drive ou Dropbox (os dois já estão ligados como conectores). Sem isto, um problema no disco leva o original e o backup ao mesmo tempo.
+## Cópia fora do PC: pen (decisão do João, 07/11/2026)
+1. Ligar a pen e ver a letra da unidade no Explorador (por exemplo `E:`).
+2. `npm run backup` (garante que o backup local está atualizado).
+3. `npm run backup:pen -- E:`: copia `atual\`, `versoes\` e `manifestos\` para `E:\EscravosDoSistema-backup`, só o que falta ou mudou, e **verifica o SHA-256 de cada ficheiro na própria pen**. Nunca apaga nada na pen.
+4. Só desligar a pen depois de aparecer `OK: … ficheiros íntegros na pen`, e usar "Ejetar" no Windows.
+
+Recomendado: fazer isto uma vez por semana e depois de cada episódio novo. O backup ocupa cerca de 400 MB.
