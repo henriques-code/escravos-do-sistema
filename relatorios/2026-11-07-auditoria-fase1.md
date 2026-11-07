@@ -34,7 +34,7 @@ Complementa `relatorios/2026-11-04-auditoria-estudio.md` (só se regista aqui o 
 | Rhubarb 1.14.0 (`CasaCriativa-Vozes\rhubarb`, MIT) | ✅ ligado ao `tools/voices.py` |
 | Piper tugão, Chatterbox, Applio (venvs no `tts-lab`) | ✅ instalados; licença do modelo tugão por confirmar |
 | Qwen3-TTS | via HF ZeroGPU (~10 gerações/dia) — **não é local** |
-| Blender | **não instalado** (o conector MCP Blender não serve sem ele) |
+| Blender | **não encontrado** nos caminhos habituais; a extensão MCP Blender do Claude está ligada, mas não responde (`localhost:9876`) porque o Blender não está aberto com o add-on |
 | rembg, OpenCV, ImageMagick, sox, n8n, Docker | em falta |
 
 Licenças de TTS: F5-TTS (pesos CC-BY-NC) e XTTS v2 (licença Coqui não comercial) **não servem para monetizar**; Chatterbox é MIT.

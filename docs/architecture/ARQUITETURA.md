@@ -103,9 +103,11 @@ Os hooks do projeto ficam em `.claude/settings.json`, que **soma** aos globais d
 
 ## 6. Notion — centro de controlo
 
+Criado a 07/11 (página privada no workspace "Casa Criativa"; as bases de dados entram na F6):
+
 ```
-ANIMAÇÃO
-└── ESCRAVOS DO SISTEMA
+Animação para Redes Sociais
+└── Escravos do Sistema
     ├── 01 Central de Comando      (visão geral, estado, objetivos, alertas; vistas das bases)
     ├── 02 Personagens             ▸ base 🎭 Personagens
     ├── 03 Episódios               ▸ base 🎬 Episódios

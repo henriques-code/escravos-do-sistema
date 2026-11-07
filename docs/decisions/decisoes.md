@@ -25,3 +25,7 @@ Formato: `ID | data | área | decisão | porquê`.
 - D-2026-11-07-6 | 07/11 | vozes | Excluir F5-TTS e XTTS v2 | licenças não comerciais
 - D-2026-11-07-7 | 07/11 | agentes | 3 subagentes (argumentista, auditor-de-qualidade, gestor-de-publicacao) | evitar escritas concorrentes
 - D-2026-11-07-8 | 07/11 | dados | A aprovação de publicação vive no `content/queue.json` local; o Notion só espelha | é o que o guard lê
+- D-2026-11-07-9 | 07/11 | notion | Página de topo "Animação para Redes Sociais" › "Escravos do Sistema" › 12 secções (substitui o nome "ANIMAÇÃO" de D-2026-11-07-5) | pedido do João
+- D-2026-11-07-10 | 07/11 | git | A pasta pessoal deixa de ser repositório: `C:\Users\Joaop\.git` renomeado para `.git-aquanautix-antigo-2026-11-07` (só tinha 1 commit local com README; o AQUANAUTIX no GitHub não foi tocado) | separar o projeto do AQUANAUTIX e evitar enviar credenciais
+- D-2026-11-07-11 | 07/11 | ferramentas | Desativado o plugin local `vercel` (duplica o conector Vercel) e retirada a skill `video-formats` (risco Snyk; duplica as skills de formatos). Cópias em `~/.claude/backups/limpeza-2026-11-07/` | limpar duplicados
+- D-2026-11-07-12 | 07/11 | ferramentas | Os conectores e plugins da conta claude.ai só se removem em claude.ai (Definições › Conectores e Personalizar › Plugins); o Claude Code não os consegue apagar | limite técnico
