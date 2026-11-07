@@ -18,6 +18,8 @@ Referência visual: `portuguese-family-bible` + imagens em `Documents\Casa Criat
 - [ ] Nenhum logótipo, emblema ou marca real reconhecível (ténis do Zé e do Ginja: pendentes de correção).
 - [ ] Sem cigarros. Bebida só cerveja sem marca (rótulo liso).
 
+> As verificações técnicas (formato, duração, volume, silêncios, legendas = fala) foram centralizadas na skill `video-quality-control`. As secções 3 e 4 ficam aqui como lembrete rápido; em caso de diferença, vale a `video-quality-control`.
+
 ## 3. Áudio e voz
 - [ ] Cada personagem usa a voz registada em `content/vozes.json`; nenhuma troca a meio.
 - [ ] Loudness: medir com `ffmpeg -i out/X.mp4 -af loudnorm=print_format=summary -f null -`; alvo ≈ −14 LUFS integrado, pico < −1 dBTP.

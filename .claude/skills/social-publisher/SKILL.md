@@ -25,5 +25,17 @@ description: Prepara a publicação de um episódio de "Escravos do Sistema" par
 - Mesmo episódio nas 3 plataformas no mesmo dia, com textos adaptados.
 - Horário de partida: 18:00–21:00 hora de Lisboa (o `PUBLISH_CRON` atual é 18:00). Rever ao fim de 4 semanas com os dados do YouTube Studio/Buffer.
 
+## Estratégia e SEO
+- **YouTube:** palavra-chave do tema no início do título (ex.: "Habitação em Lisboa: …"); descrição com 1–2 frases que repetem o tema em linguagem natural, mais as hashtags fixas; capítulos só em vídeos com mais de 1 min e mais de 3 cenas. `#Shorts` só se o vídeo tiver até 3 min.
+- **TikTok e Reels:** o gancho do primeiro segundo vale mais do que o título; texto curto com 1 pergunta para gerar comentários.
+- **Temas recorrentes da série** (para hashtags e títulos): habitação, rendas, burocracia, Finanças, filas, condomínio, cunhas.
+- **Medir antes de mudar:** só ajustar títulos, horários e hashtags depois de 4 semanas de dados (YouTube Studio, Buffer). Registar cada mudança em `docs/decisions/decisoes.md`.
+
+## Cortes a partir de um episódio (shorts, teasers, clips)
+- Um episódio longo pode dar vários cortes: um teaser (gancho + 1 gag, sem o remate), momentos cómicos (uma troca de falas completa com remate) e clips por personagem.
+- Cada corte é um item próprio na fila, com `parent` (episódio de origem) e o intervalo `from`/`to` em segundos, e precisa da **sua própria aprovação** por plataforma.
+- Escolher os cortes por cena (nunca a meio de uma fala); manter o cartão final ou um cartão "Episódio completo no canal".
+- Esquema e render dos cortes: Fase 8 do estúdio (`docs/architecture/ARQUITETURA.md`).
+
 ## Skills relacionadas
 `hook-anatomy` (gancho), `platform-fluency` (regras de cada rede), `trend-radar` (temas), `content-autopsy` (analisar resultados depois de publicado).

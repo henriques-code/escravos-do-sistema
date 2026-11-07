@@ -11,9 +11,9 @@ Nunca mexer em `"approved"` (ver CLAUDE.md: só o João aprova, episódio a epis
 ## Passos
 1. **Lista de cenas**: uma cena por fala. Para cada uma: `id` (`01-ze`, `02-ginja`…), speaker, direção de voz, texto, ação (`bark2`, `canOpen` ou nenhuma), pose necessária.
 2. **Verificar recursos** em `public/personagens/<personagem>/` (base, jaw, eye-0/1, braços). Se faltar uma pose, listar o que falta em vez de inventar.
-3. **Áudio**: um ficheiro por cena em `public/audio/epNN/NN-speaker.wav`, gerado com a voz de `content/vozes.json`.
-   Gerar voz paga (ElevenLabs) **só com autorização do João** para essa sessão; sem autorização usar as vozes provisórias Piper (`tools/voices.py`).
-4. **Tempos**: medir a duração real de cada WAV (`ffprobe`) e encadear `start`/`end` sem buracos. Total 30–40 s.
+3. **Áudio**: um ficheiro por cena em `public/audio/<ep>/NN-speaker.wav`, com as **vozes oficiais** (Zé Qwen v1, Tia H1, Ginja v3). O procedimento completo está na skill `voice-studio-ptpt`.
+   Voz paga (ElevenLabs) só com autorização do João. As vozes Piper provisórias já não se usam nos episódios.
+4. **Tempos**: medir a duração real de cada WAV (`ffprobe`) e encadear `start`/`end` sem buracos. A duração-alvo vem do guião: o formato (30–40 s ou cerca de 2 min) está por decidir, ver `content/episodios/README.md`.
 5. **Lip sync**: preencher `lipsync` por cena (0/1/2 por frame) com o Rhubarb (fonético):
    - áudio gerado pelo Piper: `python tools/voices.py <id>` (gera áudio, tempos e lip sync);
    - áudio de outro motor (ElevenLabs) já em `public/audio/`: `python tools/voices.py <id> --so-lipsync` (não toca no áudio nem nos tempos).
