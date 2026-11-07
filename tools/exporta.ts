@@ -1,5 +1,5 @@
 // Exportações finais de um episódio, a partir do render (out/<id>.mp4). Não publica nada.
-// Uso: npx tsx tools/exporta.ts <id-do-episódio> [--forcar]
+// Uso: npx tsx tools/exporta.ts <id-do-episódio> [--forcar] [--item ficheiro.json (episódio fora da fila, para testes)]
 // Cria out/<id>/final/: <id>-final.mp4 (cópia sem recodificar, com faststart), <id>-telemovel.mp4 (540 px, leve),
 // <id>.srt (legendas iguais às queimadas), <id>-capa.jpg e manifesto.json (plataformas, SHA-256, último QC).
 // Sem QC a passar, recusa exportar (a não ser com --forcar, que fica registado no manifesto).
@@ -18,8 +18,9 @@ if (!id) {
   console.error("Uso: npx tsx tools/exporta.ts <id-do-episódio> [--forcar]");
   process.exit(2);
 }
+const itemArg = process.argv.indexOf("--item");
 const fila = JSON.parse(fs.readFileSync(path.join(root, "content", "queue.json"), "utf8"));
-const item = fila.find((x: { id: string }) => x.id === id);
+const item = itemArg > 0 ? JSON.parse(fs.readFileSync(path.resolve(root, process.argv[itemArg + 1]), "utf8")) : fila.find((x: { id: string }) => x.id === id);
 if (!item) throw new Error(`Episódio ${id} não está na fila ativa.`);
 const scenes: Scene[] = item.props.scenes;
 const src = path.join(root, "out", `${id}.mp4`);

@@ -1,5 +1,5 @@
 // Controlo de qualidade automático de um episódio (skill video-quality-control). Só lê e mede: não altera o vídeo nem a fila.
-// Uso: npx tsx tools/qc.ts <id-do-episódio> [--video out/x.mp4] [--sem-whisper]
+// Uso: npx tsx tools/qc.ts <id-do-episódio> [--video out/x.mp4] [--sem-whisper] [--item ficheiro.json (episódio fora da fila, para testes)]
 // Saída: out/<id>/qc/qc.json, out/<id>/qc/qc.md e fotogramas em out/<id>/qc/fotogramas/. Código de saída 1 se NÃO PASSA.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -21,6 +21,8 @@ if (!id) {
 }
 
 function carregarItem(epId: string) {
+  const itemFile = opt("--item");
+  if (itemFile) return { item: JSON.parse(fs.readFileSync(path.resolve(root, itemFile), "utf8")), arquivado: false };
   const fila = JSON.parse(fs.readFileSync(path.join(root, "content", "queue.json"), "utf8"));
   const it = fila.find((x: { id: string }) => x.id === epId);
   if (it) return { item: it, arquivado: false };
