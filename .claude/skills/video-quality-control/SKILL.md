@@ -16,6 +16,12 @@ Dar uma resposta objetiva: o vídeo **passa** ou **não passa**, com provas. A c
 ## Entrada
 `out/<ep>.mp4` (ou a versão em `out/<ep>/`) e o item `<ep>` de `content/queue.json`.
 
+## Automático (Fase 7)
+- `npm run qc -- <ep>` corre as verificações 1–7 e 10 e extrai os fotogramas da 8–9 (cerca de 1 min no ep01; o Whisper corre sobre a voz limpa de cada cena). Escreve `out/<ep>/qc/qc.md`, `qc.json`, `falas.json` e `fotogramas/`. Sai com o código 1 se NÃO PASSA.
+- Falas de 1–2 palavras nunca chumbam sozinhas (o Whisper erra muito nelas): ficam em aviso, para ouvir.
+- Quando o João ouve uma fala marcada e diz que está bem, regista-se em `content/episodios/<ep>.qc-revisto.json` (`{"revistas": {"08-tia": "07/11: ouvi, está bem"}}`) e volta a correr-se o QC. Só com a palavra do João, nunca por iniciativa própria.
+- `npm run exporta -- <ep>` cria `out/<ep>/final/` (final com faststart, cópia para telemóvel, `.srt`, capa e `manifesto.json` com SHA-256). Recusa sem um QC que passe e seja mais recente do que o render; `--forcar` exporta na mesma, mas fica marcado como forçado no manifesto. Exportar não é publicar.
+
 ## Verificações
 | # | Verificação | Comando | Critério | Obrig. |
 |---|---|---|---|---|

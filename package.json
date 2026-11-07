@@ -9,9 +9,11 @@
     "publish:dry": "tsx src/publish.ts --dry-run",
     "schedule": "tsx src/scheduler.ts",
     "typecheck": "tsc",
-    "test": "node --test tests/hooks.test.mjs tests/backup.test.mjs",
+    "test": "node --import tsx --test tests/hooks.test.mjs tests/backup.test.mjs tests/qc.test.ts",
     "backup": "node .claude/scripts/backup.mjs",
-    "backup:verify": "node .claude/scripts/backup.mjs verify"
+    "backup:verify": "node .claude/scripts/backup.mjs verify",
+    "qc": "tsx tools/qc.ts",
+    "exporta": "tsx tools/exporta.ts"
   },
   "keywords": [],
   "author": "",

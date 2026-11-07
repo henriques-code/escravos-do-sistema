@@ -6,9 +6,13 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 - **Ep01 oficial:** "Acampados por uma Casa" (`ep01-acampados-por-uma-casa`). v6, 119,8 s, 1080×1920. `approved: false`. Nada publicado.
 - **Arquivado:** "A Manifestação do Ginja" (piloto da cozinha), fora da fila.
 - **Vozes oficiais:** Zé Qwen v1 · Tia Zé H1 · Ginja v3 · Birra latido (provisório).
-- **Construção do estúdio:** fases 1–6 concluídas; **a seguir: fase 7 (QC automático e exportações)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
+- **Construção do estúdio:** fases 1–7 concluídas; **a seguir: fase 8 (metadados, calendário e aprovação por plataforma)**. Plano: `docs/architecture/ARQUITETURA.md`, secção 11.
 
 ## Pendentes do João
+- **Ep01 não pode ser publicado assim:** os ténis do Zé têm três riscas brancas (parecem de marca). Precisa de imagem nova ou de pintar os ténis.
+- Ouvir a fala 08-tia (o Whisper ouviu "tu não sabe se que era") e as 30, 37 e 41.
+- Volume do ep01: −15,9 LUFS (alvo −14). Acertar na exportação ou na mistura?
+- Cartão final: o vídeo diz "AUTORIZAÇÃO"; o guião dizia "LOCALIZAÇÃO". Qual fica?
 - Aprovar a v6 (119,8 s) ou voltar à v4 (136,5 s).
 - Formato da série: episódios de cerca de 2 min mais shorts, ou 30–40 s?
 - Remover em claude.ai os conectores e plugins da lista `docs/guias/limpeza-conectores-claude-ai.md`.
@@ -24,7 +28,7 @@ Atualizado: 07/11/2026. Manter curto: o hook de arranque lê as secções "Agora
 | 4 Hooks e memória | concluída nos testes; confirmar numa sessão nova |
 | 5 GitHub (media fora do Git, backups) | concluída (backup 07/11: 578 ficheiros verificados) |
 | 6 Notion (bases de dados) | concluída (8 bases, 66 registos com a decisão 17) |
-| 7 Produção (QC automático, exportações) | por fazer |
+| 7 Produção (QC automático, exportações) | concluída (QC do ep01: NÃO PASSA, ver relatorios/2026-11-07-qc-ep01.md) |
 | 8 Redes sociais (metadados, calendário, aprovação por plataforma) | por fazer |
 | 9 Testes de integração | por fazer |
 | 10 Operação e relatório final | por fazer |
